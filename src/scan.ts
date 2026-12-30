@@ -321,7 +321,6 @@ export async function scan(options: ScanOptions): Promise<ScanResult> {
   // Collapse exact-duplicate findings (e.g. a scanner registered under two
   // categories firing twice on the same line) BEFORE grouping, so every output
   // format — terminal, JSON, HTML, PDF — sees one entry per real finding.
-  const rawFindingCount = processedFindings.length;
   processedFindings = dedupeFindings(processedFindings);
 
   // Group findings by rule ID + severity
@@ -331,7 +330,7 @@ export async function scan(options: ScanOptions): Promise<ScanResult> {
   const result = {
     findings: processedFindings,
     groupedFindings,
-    rawFindingsCount: rawFindingCount,
+    rawFindingsCount: processedFindings.length,
     scannedFiles: normalFiles.length,
     scanDuration: Date.now() - startTime,
     stack,
