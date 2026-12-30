@@ -38,40 +38,31 @@ npx verification-layer scan ./src --fix
 
 ## What it does
 
-verification-layer is a CLI tool and platform that scans your codebase for HIPAA compliance issues. Built for healthcare startups and developers building applications that handle Protected Health Information (PHI).
+verification-layer is a CLI tool that scans your codebase for HIPAA compliance issues. Built for healthcare startups and developers building applications that handle Protected Health Information (PHI).
 
 **🎯 Key Features:**
 - **143 detection rules** (137 pattern-based + 6 AI-powered) across 5 HIPAA categories (PHI exposure, encryption, access control, audit logging, data retention)
 - **Aligned to the 2025 HIPAA Security Rule NPRM** - see the coverage table below for what is detected, what is only flagged, and what is out of scope
 - **10 training modules** with 45+ questions and SHA-256 verifiable certificates
-- **5 HIPAA templates** - IRP, BAA, NPP, Security Officer role, Physical Safeguards
+- **5 HIPAA templates** - Incident response plan, annual verification letter for business associates, NPP, Security Officer designation, physical safeguards
 - **Compliance scoring (0-100)** - Track your HIPAA readiness over time
-- **CI/CD integration** - GitHub Actions, pre-commit hooks, PR comments
+- **CI/CD integration** - GitHub Actions and pre-commit hooks
 - **PDF audit reports** - Executive summaries and technical findings for auditors
-- **VS Code Extension** - Real-time scanning with inline diagnostics
-- **Pro Dashboard** - Historical scans, team management, templates access at [app.vlayer.app](https://app.vlayer.app)
+- **VS Code extension** - Build it from the source in this repository
 
 ---
 
 ## 🌐 Links
 
-- **The scanner’s page**: [vlayer.app/scanner](https://vlayer.app/scanner) - Product overview and pricing
-- **Dashboard**: [app.vlayer.app](https://app.vlayer.app) - Pro dashboard with historical scans and team management
-- **Documentation**: [docs.vlayer.app](https://docs.vlayer.app) - Complete guides and API reference
+- **The scanner’s page**: [vlayer.app/scanner](https://vlayer.app/scanner) - What it does, on one page
 - **GitHub**: [github.com/Francosimon53/verification-layer](https://github.com/Francosimon53/verification-layer) - Open source CLI
 - **npm**: [npmjs.com/package/verification-layer](https://www.npmjs.com/package/verification-layer) - Install the scanner
 
 ---
 
-## 💰 Pricing
+## 💰 Price
 
-| Plan | Price | Features |
-|------|-------|----------|
-| **Open Source** | **$0/forever** | Full scanner, CLI, 143 rules, compliance scoring, training module, community support |
-| **Pro** | **$49/month** ($470/year) | Everything in OSS + GitHub App with PR comments, pre-commit hooks, historical scan dashboard, HIPAA document templates, team tracking (10 users), PDF audit reports, email support (48h SLA). **14-day free trial** |
-| **Enterprise** | **Custom** | Everything in Pro + custom detection rules, self-hosted deployment, SSO/RBAC integration, dedicated compliance consultant, custom training modules, audit preparation support, priority support (4h SLA). Contact: [sales@vlayer.app](mailto:sales@vlayer.app) |
-
-[Start Free Trial](https://app.vlayer.app/pricing) • [View Pricing](https://vlayer.app/scanner#pricing)
+Free, under the MIT license. There are no accounts and no paid plans: the ones it used to have are closed.
 
 ---
 
@@ -157,7 +148,6 @@ vlayer training
 - **10 interactive modules** covering HIPAA fundamentals, technical safeguards, and best practices
 - **45+ quiz questions** with immediate feedback
 - **SHA-256 verifiable certificates** for audit documentation
-- Track team progress and completion rates (Pro plan)
 
 **Topics covered:**
 - HIPAA Privacy & Security Rules
@@ -175,7 +165,7 @@ vlayer training
 
 ## 📄 HIPAA Templates
 
-5 production-ready policy templates (Pro plan):
+Five templates to fill in, exported as Markdown:
 
 ```bash
 vlayer templates list
@@ -185,16 +175,12 @@ vlayer templates export irp
 | Template | Description |
 |----------|-------------|
 | **Incident Response Plan (IRP)** | Step-by-step breach response procedures |
-| **Business Associate Agreement (BAA)** | Standard BAA for third-party vendors |
+| **Verification letter for business associates** | The yearly letter a business associate gives its client, with a checklist of technical safeguards. It is not the agreement itself (BAA) |
 | **Notice of Privacy Practices (NPP)** | Patient rights and PHI usage disclosure |
 | **Security Officer Role** | Responsibilities and authority documentation |
 | **Physical Safeguards** | Facility access controls and workstation security |
 
-All templates are:
-- ✅ HIPAA-compliant and audit-ready
-- ✅ Customizable to your organization
-- ✅ Available in Word and PDF formats
-- ✅ Regularly updated for regulatory changes
+They are a starting point. Have a lawyer or your compliance officer review them before you use them.
 
 ---
 
@@ -231,10 +217,10 @@ vlayer scan <path> -f html --brand-name "Acme Health" --brand-logo ./logo.svg
 vlayer training                         # Start interactive training
 vlayer training --status                # Show what is completed
 
-# Templates (Pro)
+# Templates
 vlayer templates list                   # List available templates
 vlayer templates export irp             # Export Incident Response Plan
-vlayer templates export baa             # Export Business Associate Agreement
+vlayer templates export baa             # Export the verification letter for business associates
 
 # Baseline
 vlayer baseline <path>                  # Generate baseline
@@ -277,30 +263,6 @@ chmod +x .git/hooks/pre-commit
 
 # A commit now stops when the scanner finds a critical issue
 ```
-
-### Pull Request Comments (Pro)
-
-Install the [vlayer GitHub App](https://app.vlayer.app) to get automatic PR comments with compliance findings.
-
----
-
-## 📊 Compliance Dashboard (Pro)
-
-Access historical scans, team management, and audit reports at [app.vlayer.app](https://app.vlayer.app):
-
-- **Historical Scans** - Track compliance trends over time
-- **Team Management** - Invite team members (10 seats on Pro)
-- **Templates Library** - Access all 5 HIPAA document templates
-- **PDF Reports** - Generate audit-ready reports
-- **Training Dashboard** - Track team training completion
-- **Compliance Score Tracking** - Monitor your 0-100 score over time
-
-**Features:**
-- Dark theme with professional UI
-- Filter findings by severity and category
-- Export data in JSON, CSV, or PDF
-- Email notifications for critical findings
-- Integration with Slack/Teams (coming soon)
 
 ---
 
@@ -471,8 +433,6 @@ MIT License - see [LICENSE](LICENSE) for details.
   <strong>Built for healthcare developers who take compliance seriously.</strong>
   <br><br>
   <a href="https://vlayer.app/scanner">Website</a> •
-  <a href="https://docs.vlayer.app">Documentation</a> •
-  <a href="https://app.vlayer.app">Dashboard</a> •
   <a href="https://github.com/Francosimon53/verification-layer/issues">Report Bug</a> •
   <a href="https://github.com/Francosimon53/verification-layer/issues">Request Feature</a>
 </p>

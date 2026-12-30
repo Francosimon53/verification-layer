@@ -64,6 +64,6 @@ The scanner checks your code against 143 rules (137 pattern-based + 6 AI-powered
 
 ## Next steps
 
-- **[Add to CI/CD](https://github.com/Francosimon53/verification-layer#github-action)** — Block non-compliant code on every PR with the GitHub Action
-- **[Custom rules](https://github.com/Francosimon53/verification-layer#custom-rules)** — Write org-specific rules in YAML with `.vlayer.yml`
-- **[Pro dashboard](https://vlayer.app/scanner#pricing)** — Team dashboard, scan history, PDF audit reports, and HIPAA document templates
+- **[Add to CI/CD](https://github.com/Francosimon53/verification-layer#github-actions)** — Block non-compliant code on every PR with GitHub Actions
+- **Custom rules** — Write yours in YAML, check them with `npx verification-layer rules validate my-rules.yaml` and use them with `npx verification-layer scan . --rules my-rules.yaml`
+- **PDF report and HIPAA templates** — `npx verification-layer report . -f pdf` and `npx verification-layer templates list`
