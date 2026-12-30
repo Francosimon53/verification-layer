@@ -1,11 +1,13 @@
-# vlayer - HIPAA Compliance on Every Commit
+# verification-layer
 
-**Automated security scanning for healthcare applications.** 143 detection rules that catch PHI exposures, missing encryption, and access control gaps before they reach production. Technical-safeguard checks aligned to the HIPAA Security Rule.
+**An open-source HIPAA scanner for healthcare code.** 143 detection rules that catch PHI exposures, missing encryption, and access control gaps before they reach production. Technical-safeguard checks aligned to the HIPAA Security Rule.
+
+> **Looking for vlayer?** [vlayer](https://vlayer.app) is now a crash test for AI that handles patient data. This scanner is the tool it began as, and it has [its own page](https://vlayer.app/scanner). Its command is still `vlayer`.
 
 [![CI](https://github.com/Francosimon53/verification-layer/actions/workflows/ci.yml/badge.svg)](https://github.com/Francosimon53/verification-layer/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/verification-layer)](https://www.npmjs.com/package/verification-layer)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](package.json)
+[![Node](https://img.shields.io/badge/node-%3E%3D20.19.0-brightgreen)](package.json)
 
 ---
 
@@ -17,28 +19,26 @@
 
 ```bash
 # Install globally
-npm install -g @francosimon/vlayer
+npm install -g verification-layer
 
 # Or use with npx (no install needed)
-npx @francosimon/vlayer scan ./src
+npx verification-layer scan ./src
 
 # Scan with HTML report
-npx @francosimon/vlayer scan ./src -f html -o report.html
+npx verification-layer scan ./src -f html -o report.html
 
 # Check compliance score
-npx @francosimon/vlayer score ./src
+npx verification-layer score ./src
 
 # Auto-fix issues
-npx @francosimon/vlayer scan ./src --fix
+npx verification-layer scan ./src --fix
 ```
-
-> Published on npm as `@francosimon/vlayer` (the bare name `vlayer` is taken); the installed binary is still `vlayer`.
 
 ---
 
-## What is vlayer?
+## What it does
 
-vlayer is a CLI tool and platform that scans your codebase for HIPAA compliance issues. Built for healthcare startups and developers building applications that handle Protected Health Information (PHI).
+verification-layer is a CLI tool and platform that scans your codebase for HIPAA compliance issues. Built for healthcare startups and developers building applications that handle Protected Health Information (PHI).
 
 **🎯 Key Features:**
 - **143 detection rules** (137 pattern-based + 6 AI-powered) across 5 HIPAA categories (PHI exposure, encryption, access control, audit logging, data retention)
@@ -55,7 +55,7 @@ vlayer is a CLI tool and platform that scans your codebase for HIPAA compliance 
 
 ## 🌐 Links
 
-- **Landing**: [vlayer.app](https://vlayer.app) - Product overview and pricing
+- **The scanner’s page**: [vlayer.app/scanner](https://vlayer.app/scanner) - Product overview and pricing
 - **Dashboard**: [app.vlayer.app](https://app.vlayer.app) - Pro dashboard with historical scans and team management
 - **Documentation**: [docs.vlayer.app](https://docs.vlayer.app) - Complete guides and API reference
 - **GitHub**: [github.com/Francosimon53/verification-layer](https://github.com/Francosimon53/verification-layer) - Open source CLI
@@ -68,14 +68,14 @@ vlayer is a CLI tool and platform that scans your codebase for HIPAA compliance 
 | Plan | Price | Features |
 |------|-------|----------|
 | **Open Source** | **$0/forever** | Full scanner, CLI, 143 rules, compliance scoring, training module, community support |
-| **Pro** | **$49/month** ($490/year) | Everything in OSS + GitHub App with PR comments, pre-commit hooks, historical scan dashboard, HIPAA document templates, team tracking (10 users), PDF audit reports, email support (48h SLA). **14-day free trial** |
+| **Pro** | **$49/month** ($470/year) | Everything in OSS + GitHub App with PR comments, pre-commit hooks, historical scan dashboard, HIPAA document templates, team tracking (10 users), PDF audit reports, email support (48h SLA). **14-day free trial** |
 | **Enterprise** | **Custom** | Everything in Pro + custom detection rules, self-hosted deployment, SSO/RBAC integration, dedicated compliance consultant, custom training modules, audit preparation support, priority support (4h SLA). Contact: [sales@vlayer.app](mailto:sales@vlayer.app) |
 
-[Start Free Trial](https://app.vlayer.app/pricing) • [View Pricing](https://vlayer.app/#pricing)
+[Start Free Trial](https://app.vlayer.app/pricing) • [View Pricing](https://vlayer.app/scanner#pricing)
 
 ---
 
-## 🛡️ HIPAA Security Rule NPRM — where vlayer helps
+## 🛡️ HIPAA Security Rule NPRM — where the scanner helps
 
 HHS OCR published a Notice of Proposed Rulemaking to strengthen the HIPAA
 Security Rule on 6 January 2025 ([90 FR 898](https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information)).
@@ -88,8 +88,8 @@ static code scanner can and cannot do:
 
 | | Meaning |
 |---|---|
-| **Detects** | vlayer has rules that flag violations in source code |
-| **Partial** | vlayer flags missing configuration or generates documentation; it does not evaluate the control |
+| **Detects** | There are rules that flag violations in source code |
+| **Partial** | It flags missing configuration or generates documentation; it does not evaluate the control |
 | **Out of scope** | Cannot be evaluated by reading source code — the subject is an organisation, not a codebase |
 
 | Area | Status | Rules | Notes |
@@ -110,7 +110,7 @@ static code scanner can and cannot do:
 | Security Training | **Out of scope** | 0 | Whether workforce members were trained leaves no artifact in a repository |
 | Third-Party Risk | **Out of scope** | 0 | Whether business associate agreements are executed is a legal fact |
 
-vlayer evaluates **technical safeguards in source code**. It does not certify
+The scanner evaluates **technical safeguards in source code**. It does not certify
 HIPAA compliance, does not make an organization compliant, and does not replace
 a HIPAA audit. Administrative and physical safeguards are outside what any code
 scanner can assess.
@@ -125,7 +125,7 @@ scanner can assess.
 
 ## 📊 Detection Categories
 
-vlayer scans for **143 rules (137 pattern-based + 6 AI-powered)** across 5 HIPAA compliance categories:
+The scanner checks **143 rules (137 pattern-based + 6 AI-powered)** across 5 HIPAA compliance categories:
 
 | Category | Rules | What it detects |
 |----------|-------|-----------------|
@@ -151,7 +151,7 @@ vlayer scans for **143 rules (137 pattern-based + 6 AI-powered)** across 5 HIPAA
 Turn your developers into HIPAA-aware engineers with built-in training:
 
 ```bash
-vlayer train
+vlayer training
 ```
 
 - **10 interactive modules** covering HIPAA fundamentals, technical safeguards, and best practices
@@ -228,9 +228,8 @@ vlayer report <path> --brand-name "Acme Health" --brand-logo ./logo.png
 vlayer scan <path> -f html --brand-name "Acme Health" --brand-logo ./logo.svg
 
 # Training
-vlayer train                            # Start interactive training
-vlayer train --module 2                 # Specific module
-vlayer train --certificate              # Generate certificate
+vlayer training                         # Start interactive training
+vlayer training --status                # Show what is completed
 
 # Templates (Pro)
 vlayer templates list                   # List available templates
@@ -266,17 +265,17 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
-          node-version: '18'
-      - run: npx @francosimon/vlayer scan ./src
+          node-version: '22'
+      - run: npx verification-layer scan ./src
 ```
 
 ### Pre-commit Hook
 
 ```bash
-# Install pre-commit hook
-npx @francosimon/vlayer install-hook
+printf '#!/bin/sh\nnpx verification-layer scan ./src\n' > .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
 
-# .git/hooks/pre-commit will now run vlayer on staged files
+# A commit now stops when the scanner finds a critical issue
 ```
 
 ### Pull Request Comments (Pro)
@@ -463,9 +462,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## 📧 Contact
 
-- **General inquiries**: [hello@vlayer.app](mailto:hello@vlayer.app)
-- **Sales & Enterprise**: [sales@vlayer.app](mailto:sales@vlayer.app)
-- **Enterprise solutions**: [enterprise@vlayer.app](mailto:enterprise@vlayer.app)
+- **Email**: [hello@vlayer.app](mailto:hello@vlayer.app)
 - **Support**: [GitHub Issues](https://github.com/Francosimon53/verification-layer/issues)
 
 ---
@@ -473,7 +470,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 <p align="center">
   <strong>Built for healthcare developers who take compliance seriously.</strong>
   <br><br>
-  <a href="https://vlayer.app">Website</a> •
+  <a href="https://vlayer.app/scanner">Website</a> •
   <a href="https://docs.vlayer.app">Documentation</a> •
   <a href="https://app.vlayer.app">Dashboard</a> •
   <a href="https://github.com/Francosimon53/verification-layer/issues">Report Bug</a> •

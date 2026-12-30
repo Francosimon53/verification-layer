@@ -17,6 +17,7 @@ import { generateAuditorReport } from './reporters/auditor-report.js';
 import { generateScanPdf } from './reporters/scan-pdf-report.js';
 import { loadConfig } from './config.js';
 import { resolveBranding } from './reporters/branding.js';
+import { VERSION } from './version.js';
 import { writeFile } from 'fs/promises';
 import type { ComplianceCategory, ReportOptions, AuditReportOptions, ResolvedBranding } from './types.js';
 
@@ -48,7 +49,7 @@ const program = new Command();
 program
   .name('vlayer')
   .description('HIPAA compliance scanner for healthcare applications')
-  .version('0.2.0');
+  .version(VERSION);
 
 program
   .command('scan')

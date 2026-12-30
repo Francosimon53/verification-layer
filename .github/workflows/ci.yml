@@ -90,8 +90,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # npm takes this workflow as the publisher (trusted publishing), so there is no npm
+      # token to renew: they last 90 days at most and stop publishing in January 2027.
+      # Set up on npmjs.com, in the package's settings: Francosimon53/verification-layer, ci.yml.
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npx --yes semantic-release@25.0.9
