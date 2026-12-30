@@ -130,6 +130,7 @@ export interface InformationalArtifact {
 export interface ScanResult {
   findings: Finding[];
   groupedFindings: GroupedFinding[];
+  /** How many places the headline promises: the length of `findings`, without copies. */
   rawFindingsCount: number;
   scannedFiles: number;
   scanDuration: number;
