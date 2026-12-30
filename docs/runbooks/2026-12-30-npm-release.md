@@ -29,6 +29,10 @@ npm write tokens last 90 days at most, and npm’s documentation says they stop 
 
 npm drops a new setup that has not published within 2 days, so add it right before a release.
 
+### 0.28.1 waits for this
+
+The fix reached `main` before npm knew the workflow. Its message says `[skip ci]`, so that the release would not run, fail and open an issue. Once the publisher is added, merge any small change into `main`: semantic-release reads every commit since `v0.28.0`, finds the `fix:` and publishes 0.28.1. Then delete this section.
+
 ## Check a release
 
 ```bash
