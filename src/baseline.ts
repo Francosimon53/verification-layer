@@ -41,7 +41,7 @@ function normalizeSlashes(value: string): string {
 
 /**
  * Scanner rules historically embedded source line numbers in some finding IDs
- * (for example `enc-des-81`). Those suffixes are location metadata, not rule
+ * (for example, the 81 of `<rule>-81`). Those suffixes are location metadata, not rule
  * identity, and therefore must not invalidate a baseline after a refactor.
  * Upper-case catalog IDs such as `CRED-001` and `HIPAA-2026-001` are preserved.
  */

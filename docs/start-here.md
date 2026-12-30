@@ -6,9 +6,9 @@ Get your first HIPAA compliance scan running in under 2 minutes. No signup, no c
 
 ## Try in your browser (30 seconds)
 
-No install needed. Paste any code snippet and see vlayer findings instantly:
+No install needed. Paste any code snippet and see the findings instantly:
 
-**[Open vlayer Playground](https://play.vlayer.app)**
+**[Open the playground](https://play.vlayer.app)**
 
 ---
 
@@ -17,15 +17,15 @@ No install needed. Paste any code snippet and see vlayer findings instantly:
 ### Step 1: Run your first scan
 
 ```bash
-npx @francosimon/vlayer scan ./src
+npx verification-layer scan ./src
 ```
 
-vlayer scans every file in `./src` and prints findings grouped by severity: Critical, High, Medium, Low.
+The scanner reads every file in `./src` and prints findings grouped by severity: Critical, High, Medium, Low.
 
 ### Step 2: Get your compliance score
 
 ```bash
-npx @francosimon/vlayer score ./src
+npx verification-layer score ./src
 ```
 
 Returns a 0–100 HIPAA compliance score with a letter grade (A–F) and a breakdown by category.
@@ -33,7 +33,7 @@ Returns a 0–100 HIPAA compliance score with a letter grade (A–F) and a break
 ### Step 3: Generate an HTML report
 
 ```bash
-npx @francosimon/vlayer scan ./src -f html -o hipaa-report.html
+npx verification-layer scan ./src -f html -o hipaa-report.html
 ```
 
 Opens a self-contained HTML report with findings, remediation guides, and HIPAA references. Share it with your team or compliance officer.
@@ -41,16 +41,16 @@ Opens a self-contained HTML report with findings, remediation guides, and HIPAA 
 ### Step 4 (optional): Auto-fix what you can
 
 ```bash
-npx @francosimon/vlayer scan ./src --fix
+npx verification-layer scan ./src --fix
 ```
 
-vlayer applies safe, automatic fixes where possible — adding `httpOnly` to cookies, replacing `md5` with `sha256`, masking PHI in logs, and more. Review the changes before committing.
+The scanner applies safe, automatic fixes where possible — adding `httpOnly` to cookies, replacing `md5` with `sha256`, masking PHI in logs, and more. Review the changes before committing.
 
 ---
 
 ## What gets scanned
 
-vlayer checks your code against 131 rules (125 pattern-based + 6 AI-powered) across the 5 HIPAA compliance categories:
+The scanner checks your code against 143 rules (137 pattern-based + 6 AI-powered) across the 5 HIPAA compliance categories:
 
 | Category | What it checks |
 |----------|---------------|
@@ -64,6 +64,6 @@ vlayer checks your code against 131 rules (125 pattern-based + 6 AI-powered) acr
 
 ## Next steps
 
-- **[Add to CI/CD](https://github.com/Francosimon53/verification-layer#github-action)** — Block non-compliant code on every PR with the GitHub Action
-- **[Custom rules](https://github.com/Francosimon53/verification-layer#custom-rules)** — Write org-specific rules in YAML with `.vlayer.yml`
-- **[Pro dashboard](https://vlayer.app/pricing)** — Team dashboard, scan history, PDF audit reports, and HIPAA document templates
+- **[Add to CI/CD](https://github.com/Francosimon53/verification-layer#github-actions)** — Block non-compliant code on every PR with GitHub Actions
+- **Custom rules** — Write yours in YAML, check them with `npx verification-layer rules validate my-rules.yaml` and use them with `npx verification-layer scan . --rules my-rules.yaml`
+- **PDF report and HIPAA templates** — `npx verification-layer report . -f pdf` and `npx verification-layer templates list`

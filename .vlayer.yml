@@ -1,5 +1,5 @@
 # VLayer HIPAA Compliance Configuration
-# Docs: https://app.vlayer.app/docs
+# Docs: https://github.com/Francosimon53/verification-layer#readme
 
 mode: shadow          # shadow = informational, enforce = block PRs on critical
 severity_threshold: high  # minimum severity to report: low, medium, high, critical
