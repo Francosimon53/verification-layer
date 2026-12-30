@@ -17,7 +17,7 @@ export default function TermsOfServicePage() {
             Back to Dashboard
           </Link>
           <h1 className="text-3xl font-bold text-white mt-2">Terms of Service</h1>
-          <p className="text-slate-400 mt-1">Last updated: February 14, 2026</p>
+          <p className="text-slate-400 mt-1">Last updated: December 30, 2026</p>
         </div>
       </header>
 
@@ -28,7 +28,7 @@ export default function TermsOfServicePage() {
           <section>
             <h2 className="text-xl font-semibold text-white border-b border-slate-800 pb-3">1. Acceptance of Terms</h2>
             <p className="text-slate-300 mt-4 leading-relaxed">
-              By accessing or using VLayer (&quot;the Service&quot;), operated by VLayer Inc. (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;),
+              By accessing or using VLayer (&quot;the Service&quot;), operated by FPI Enterprises, Inc. (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;),
               you agree to be bound by these Terms of Service. If you do not agree, do not use the Service.
               These terms apply to all users, including visitors, registered users, and paying subscribers.
             </p>
@@ -63,8 +63,9 @@ export default function TermsOfServicePage() {
               <p className="text-slate-300 mt-3 leading-relaxed">
                 VLayer is <strong className="text-white">not a Business Associate</strong> under HIPAA definitions (45 CFR &sect; 160.103).
                 VLayer does not create, receive, maintain, or transmit Protected Health Information (PHI) on behalf of any
-                Covered Entity. Source code analysis occurs entirely within the user&apos;s own GitHub Actions runner environment;
-                we receive only metadata such as findings, file paths, and compliance scores.
+                Covered Entity. Your code is read on your own computer or in your own GitHub Actions. If you press Rescan, our
+                server downloads the repository from GitHub, scans it and deletes the copy. The reports we store can include
+                file names and pieces of your code.
               </p>
               <p className="text-slate-300 mt-3 leading-relaxed">
                 Users remain solely responsible for ensuring their applications comply with HIPAA, HITECH, and all applicable
@@ -103,11 +104,11 @@ export default function TermsOfServicePage() {
               <p>
                 <strong className="text-white">Your Code:</strong> You retain all ownership rights to the source code you
                 submit for analysis. VLayer does not claim any intellectual property rights over your repositories, code,
-                or derivative works. As described in our Privacy Policy, we do not store your source code.
+                or derivative works. Our Privacy Policy says what we store.
               </p>
               <p>
                 <strong className="text-white">Our Software:</strong> The VLayer scanner, dashboard, algorithms, reports,
-                documentation, and all associated trademarks are the exclusive property of VLayer Inc. You are granted a
+                documentation, and all associated trademarks are the exclusive property of FPI Enterprises, Inc. You are granted a
                 limited, non-exclusive, non-transferable license to use the Service for its intended purpose during the term
                 of your subscription.
               </p>
@@ -124,7 +125,7 @@ export default function TermsOfServicePage() {
               <h2 className="text-xl font-semibold text-red-400">6. Limitation of Liability</h2>
               <div className="text-slate-300 mt-4 space-y-3 leading-relaxed">
                 <p>
-                  TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL VLAYER INC., ITS OFFICERS,
+                  TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL FPI ENTERPRISES, INC., ITS OFFICERS,
                   DIRECTORS, EMPLOYEES, AGENTS, OR AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
                   CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS, DATA, BUSINESS
                   OPPORTUNITIES, GOODWILL, OR OTHER INTANGIBLE LOSSES, RESULTING FROM:
@@ -137,7 +138,7 @@ export default function TermsOfServicePage() {
                   <li>Any third-party conduct or content related to the Service.</li>
                 </ul>
                 <p className="font-semibold text-white">
-                  THE TOTAL, AGGREGATE LIABILITY OF VLAYER INC. FOR ALL CLAIMS ARISING FROM OR RELATED TO THE SERVICE
+                  THE TOTAL, AGGREGATE LIABILITY OF FPI ENTERPRISES, INC. FOR ALL CLAIMS ARISING FROM OR RELATED TO THE SERVICE
                   SHALL NOT EXCEED THE AMOUNT YOU HAVE PAID TO VLAYER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING
                   THE EVENT GIVING RISE TO THE CLAIM, OR ONE HUNDRED U.S. DOLLARS ($100), WHICHEVER IS GREATER.
                 </p>
@@ -154,7 +155,7 @@ export default function TermsOfServicePage() {
           <section>
             <h2 className="text-xl font-semibold text-white border-b border-slate-800 pb-3">7. Indemnification</h2>
             <p className="text-slate-300 mt-4 leading-relaxed">
-              You agree to indemnify, defend, and hold harmless VLayer Inc. and its officers, directors, employees, and
+              You agree to indemnify, defend, and hold harmless FPI Enterprises, Inc. and its officers, directors, employees, and
               agents from any claims, liabilities, damages, losses, and expenses (including reasonable attorneys&apos; fees)
               arising from your use of the Service, your violation of these Terms, or your violation of any third-party
               rights, including HIPAA or other regulatory requirements.
@@ -208,7 +209,7 @@ export default function TermsOfServicePage() {
             <h2 className="text-xl font-semibold text-white border-b border-slate-800 pb-3">12. Contact</h2>
             <p className="text-slate-300 mt-4 leading-relaxed">
               If you have questions about these Terms, contact us at{' '}
-              <a href="mailto:legal@vlayer.app" className="text-emerald-400 hover:text-emerald-300 underline">legal@vlayer.app</a>.
+              <a href="mailto:hello@vlayer.app" className="text-emerald-400 hover:text-emerald-300 underline">hello@vlayer.app</a>.
             </p>
           </section>
 
