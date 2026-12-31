@@ -58,7 +58,7 @@ export const ACCESS_CONTROL_ISSUES = [
     severity: 'high' as const,
     title: 'Session without expiration',
     description: 'Session configured without expiration.',
-    recommendation: 'Implement automatic session timeout for PHI access (HIPAA recommends 15 min idle).',
+    recommendation: 'Log people out after a time without activity. HIPAA asks for it and leaves the number to you (45 CFR 164.312(a)(2)(iii)). vlayer uses 15 minutes.',
   },
 ];
 

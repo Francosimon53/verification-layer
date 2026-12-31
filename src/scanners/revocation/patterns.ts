@@ -23,9 +23,9 @@ export const JWT_WITHOUT_REVOCATION: RevocationPattern = {
   id: 'REVOKE-001',
   name: 'JWT Without Server-Side Revocation Mechanism',
   description:
-    'JWT token generation (jwt.sign, jsonwebtoken, jose) without server-side revocation mechanism (revoke, blacklist, allowlist, tokenStore, invalidate, denylist). HIPAA NPRM requires ability to revoke access within 1 hour.',
+    'JWT token generation (jwt.sign, jsonwebtoken, jose) without server-side revocation mechanism (revoke, blacklist, allowlist, tokenStore, invalidate, denylist). The rule proposed in January 2025 would have you end a person\'s access within one hour of them leaving.',
   severity: 'high',
-  hipaaReference: 'NPRM §164.308(a)(3)(ii)(C) - Access Revocation',
+  hipaaReference: 'NPRM §164.308(a)(9)(ii)(C) - Modification and Termination Procedures (today §164.308(a)(3)(ii)(C))',
   patterns: [
     // jwt.sign() calls
     /jwt\.sign\s*\(/i,
@@ -71,7 +71,7 @@ export const JWT_WITHOUT_REVOCATION: RevocationPattern = {
     /revoke.*separate/i,
   ],
   recommendation:
-    'Implement server-side token revocation mechanism. Store active tokens in Redis/database with TTL, or maintain a blacklist of revoked tokens. Example: await redis.set(`token:${userId}`, token, "EX", 3600); await redis.del(`token:${userId}`) to revoke. HIPAA requires ability to revoke access within 1 hour.',
+    'Implement server-side token revocation mechanism. Store active tokens in Redis/database with TTL, or maintain a blacklist of revoked tokens. Example: await redis.set(`token:${userId}`, token, "EX", 3600); await redis.del(`token:${userId}`) to revoke. HIPAA\'s current rule asks for a way to end access and sets no deadline.',
   category: 'access-control',
 };
 
@@ -85,7 +85,7 @@ export const EXCESSIVE_TOKEN_EXPIRATION: RevocationPattern = {
   description:
     'JWT token with excessive expiration time. Access tokens should expire within 24 hours (expiresIn: "24h" or less). Refresh tokens should not exceed 7 days for sensitive data.',
   severity: 'medium',
-  hipaaReference: 'NPRM §164.308(a)(3)(ii)(C) - Access Revocation',
+  hipaaReference: 'NPRM §164.308(a)(9)(ii)(C) - Modification and Termination Procedures (today §164.308(a)(3)(ii)(C))',
   patterns: [
     // expiresIn with excessive time
     // Days: 2d, 3d, 7d, 30d, 90d, etc. (more than 1 day)

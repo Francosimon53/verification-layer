@@ -1,7 +1,8 @@
 /**
- * HIPAA 2026 Security Rule Detection Patterns
- * Covers 15 technical requirements (all now "required" instead of "addressable")
- * Expected enforcement: May 2026
+ * Patterns for topics in the HIPAA Security Rule changes that HHS proposed in
+ * January 2025 (90 FR 898). The proposal is not final. Each hipaaReference cites
+ * the closest part of the rule in force today, and each description says what
+ * that rule asks for.
  */
 
 
@@ -24,9 +25,9 @@ export interface HIPAA2026Pattern {
 export const MFA_PATTERNS: HIPAA2026Pattern = {
   id: 'HIPAA-MFA-001',
   name: 'Missing Multi-Factor Authentication for PHI Access',
-  description: 'Endpoints accessing PHI must enforce MFA. All auth configs must require multi-factor authentication.',
+  description: 'A login that reaches PHI without a second factor. HIPAA\'s current rule does not name MFA; the rule proposed in January 2025 would require it.',
   severity: 'critical',
-  hipaaReference: '45 CFR §164.312(a)(2)(i) - Access Control (Required)',
+  hipaaReference: '45 CFR §164.312(d) - Person or Entity Authentication, §164.312(a)(2)(i) - Unique User Identification',
   patterns: [
     // Login/sign-in/authentication flows that also access PHI. Deliberately avoid
     // the generic token "auth": provider namespaces such as supabase.auth.signUp
@@ -58,9 +59,9 @@ export const MFA_PATTERNS: HIPAA2026Pattern = {
 export const ENCRYPTION_AT_REST_PATTERNS: HIPAA2026Pattern = {
   id: 'HIPAA-ENC-REST-001',
   name: 'ePHI Stored Without Encryption at Rest',
-  description: 'All ePHI must be encrypted at rest using AES-256 or stronger.',
+  description: 'ePHI stored without encryption. Encryption at rest is addressable in HIPAA\'s current rule, which names no algorithm. AES-256 is a strong choice.',
   severity: 'critical',
-  hipaaReference: '45 CFR §164.312(a)(2)(iv) - Encryption (Required)',
+  hipaaReference: '45 CFR §164.312(a)(2)(iv) - Encryption and Decryption (Addressable)',
   patterns: [
     /(?:mongoose|sequelize|typeorm|prisma)\.(?:connect|createConnection).*?(?!.*?(?:encrypt|ssl|tls))/i,
     /(?:fs\.writeFile|writeFileSync|s3\.putObject).*?(?:patient|phi|medical)(?!.*?(?:encrypt|cipher))/i,
@@ -84,9 +85,9 @@ export const ENCRYPTION_AT_REST_PATTERNS: HIPAA2026Pattern = {
 export const SESSION_TIMEOUT_PATTERNS: HIPAA2026Pattern = {
   id: 'HIPAA-SESSION-001',
   name: 'Missing Automatic Session Timeout',
-  description: 'PHI access sessions must auto-expire within 15 minutes of inactivity.',
+  description: 'A session with no time limit, or one above about 15 minutes. HIPAA asks for automatic logoff and gives no number. The 15 minutes are vlayer\'s limit.',
   severity: 'high',
-  hipaaReference: '45 CFR §164.312(a)(2)(iii) - Session Control (Required)',
+  hipaaReference: '45 CFR §164.312(a)(2)(iii) - Automatic Logoff (Addressable)',
   patterns: [
     // Match actual authentication/session configuration, not arbitrary uses of
     // the word "session" (e.g. Stripe Checkout Session or provider SDK objects).
@@ -110,9 +111,9 @@ export const SESSION_TIMEOUT_PATTERNS: HIPAA2026Pattern = {
 export const ACCESS_REVOCATION_PATTERNS: HIPAA2026Pattern = {
   id: 'HIPAA-REVOKE-001',
   name: 'Missing Immediate Access Revocation',
-  description: 'User deactivation must immediately invalidate all sessions and tokens.',
+  description: 'A user is turned off, but their sessions and tokens may still work. HIPAA\'s current rule asks for a procedure to end access and sets no deadline.',
   severity: 'critical',
-  hipaaReference: '45 CFR §164.308(a)(3)(ii)(C) - Termination Procedures (Required)',
+  hipaaReference: '45 CFR §164.308(a)(3)(ii)(C) - Termination Procedures (Addressable)',
   patterns: [
     /(?:deactivate|disable|remove)User(?!.*?(?:revoke|invalidate|blacklist).*?(?:token|session))/i,
     /(?:deleteUser|removeUser).*?(?!.*?(?:logout|invalidate|clearSessions))/i,
@@ -130,13 +131,13 @@ export const ACCESS_REVOCATION_PATTERNS: HIPAA2026Pattern = {
   category: 'access-control',
 };
 
-/** HIPAA-BREACH-001: 24-Hour Breach Notification */
+/** HIPAA-BREACH-001: Security events nobody is told about */
 export const BREACH_NOTIFICATION_PATTERNS: HIPAA2026Pattern = {
   id: 'HIPAA-BREACH-001',
   name: 'Missing Breach Notification Mechanism',
-  description: 'Must have automated breach detection and notification within 24 hours.',
+  description: 'A security event is handled without alerting anyone. HIPAA asks you to respond to security incidents and document them.',
   severity: 'critical',
-  hipaaReference: '45 CFR §164.308(a)(6)(ii) - Security Incident Procedures (Required)',
+  hipaaReference: '45 CFR §164.308(a)(6)(ii) - Response and Reporting (Required)',
   patterns: [
     // Security errors without breach handler
     /catch\s*\(.*?error.*?\).*?(?:security|unauthorized|breach)(?!.*?(?:notifyBreach|incidentResponse|alertSecurity))/i,
@@ -152,7 +153,7 @@ export const BREACH_NOTIFICATION_PATTERNS: HIPAA2026Pattern = {
     /securityAlert\.send/i,
     /notifyBreach/i,
   ],
-  autoFix: 'Implement breach notification: Create incident response handler, set up 24h alert system',
+  autoFix: 'Alert the people who handle incidents when this happens, and follow your incident response plan',
   confidence: 'medium',
   category: 'audit-logging',
 };
@@ -161,9 +162,9 @@ export const BREACH_NOTIFICATION_PATTERNS: HIPAA2026Pattern = {
 export const NETWORK_SEGMENTATION_PATTERNS: HIPAA2026Pattern = {
   id: 'HIPAA-SEGMENT-001',
   name: 'Missing Network Segmentation for PHI',
-  description: 'PHI services must be network-segmented with restricted CORS and firewall rules.',
+  description: 'A service with PHI looks open to other networks or websites. HIPAA\'s current rule does not name network segmentation; the rule proposed in January 2025 would ask for it.',
   severity: 'critical',
-  hipaaReference: '45 CFR §164.312(e)(1) - Transmission Security (Required)',
+  hipaaReference: '45 CFR §164.312(e)(1) - Transmission Security',
   patterns: [
     /cors\(\{?\s*origin:\s*['"]?\*['"]?.*?(?:patient|phi|medical)/i,
     /\/api.*?(?:patient|phi|medical)(?!.*?(?:firewall|vpc|subnet|private))/i,
@@ -187,7 +188,7 @@ export const NETWORK_SEGMENTATION_PATTERNS: HIPAA2026Pattern = {
 export const ASSET_INVENTORY_PATTERNS: HIPAA2026Pattern = {
   id: 'HIPAA-ASSET-001',
   name: 'Generate ePHI Technology Asset Inventory',
-  description: 'Automatic inventory of all systems processing, storing, or transmitting ePHI.',
+  description: 'A first list of the databases, storage and outside services vlayer recognizes in the code. It is not a full inventory.',
   severity: 'high',
   hipaaReference: '45 CFR §164.308(a)(1)(ii)(A) - Risk Analysis (Required)',
   patterns: [
@@ -205,7 +206,7 @@ export const ASSET_INVENTORY_PATTERNS: HIPAA2026Pattern = {
 export const PHI_FLOW_MAPPING_PATTERNS: HIPAA2026Pattern = {
   id: 'HIPAA-FLOW-001',
   name: 'Generate ePHI Flow Map',
-  description: 'Automatic mapping of PHI data flow through system (input → processing → storage → output).',
+  description: 'A first map of the lines where patient data comes in, is processed, is stored and goes out. It is not a full map.',
   severity: 'high',
   hipaaReference: '45 CFR §164.308(a)(1)(ii)(A) - Risk Analysis (Required)',
   patterns: [
@@ -223,9 +224,9 @@ export const PHI_FLOW_MAPPING_PATTERNS: HIPAA2026Pattern = {
 export const VULNERABILITY_SCANNING_PATTERNS: HIPAA2026Pattern = {
   id: 'HIPAA-PENTEST-001',
   name: 'Missing Vulnerability Scanning Configuration',
-  description: 'Must have automated vulnerability scanning (Dependabot, Snyk, Trivy) in CI/CD.',
+  description: 'No vulnerability scanning tool, such as Dependabot, Snyk or Trivy, was found in the project. HIPAA\'s current rule asks for a periodic evaluation and names no tool.',
   severity: 'high',
-  hipaaReference: '45 CFR §164.308(a)(8) - Evaluation (Required)',
+  hipaaReference: '45 CFR §164.308(a)(8) - Evaluation',
   patterns: [
     /package\.json(?!.*?(?:snyk|audit|vulnerability))/i,
   ],

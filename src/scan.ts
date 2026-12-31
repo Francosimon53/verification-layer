@@ -49,7 +49,7 @@ const scanners: Record<ComplianceCategory, Scanner> = {
 
 // Additional scanners that run with specific categories
 const additionalScanners: Partial<Record<ComplianceCategory, Scanner[]>> = {
-  'access-control': [securityScanner, skillsScanner, hipaa2026Scanner, authenticationScanner, rbacScanner, sanitizationScanner, revocationScanner, apiSecurityScanner], // Security, Skills, HIPAA 2026, Authentication, RBAC, Sanitization, Revocation, and API Security scanners run with access-control
+  'access-control': [securityScanner, skillsScanner, hipaa2026Scanner, authenticationScanner, rbacScanner, sanitizationScanner, revocationScanner, apiSecurityScanner], // Security, Skills, proposed Security Rule, Authentication, RBAC, Sanitization, Revocation, and API Security scanners run with access-control
   'encryption': [credentialsScanner], // Credentials scanner runs with encryption
   'audit-logging': [errorsScanner, configurationScanner], // Errors and Configuration scanners run with audit-logging
   'phi-exposure': [errorsScanner], // Errors scanner also runs with phi-exposure

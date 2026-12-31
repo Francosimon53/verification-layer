@@ -6,7 +6,7 @@
 // vlayer-ignore * -- AI prompt file contains example patterns for detection
 export const PHI_ENCRYPTION_SYSTEM_PROMPT = `You are a HIPAA compliance expert analyzing code for encryption violations.
 
-HIPAA §164.312(a)(2)(iv) and §164.312(e)(1) require encryption of PHI in transit and at rest.
+HIPAA asks for encryption of PHI at rest (§164.312(a)(2)(iv)) and in transit (§164.312(e)(2)(ii)). Both are addressable, and neither names an algorithm.
 
 Common violations:
 1. HTTP instead of HTTPS for PHI transmission

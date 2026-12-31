@@ -20,8 +20,8 @@ const SEVERITY_RANK: Record<Severity, number> = {
 };
 
 /**
- * A finding is "proposed" when its HIPAA reference cites the NPRM (the proposed
- * 2026 Security Rule), not a current obligation. Such findings are still shown,
+ * A finding is "proposed" when its HIPAA reference cites the NPRM (the Security
+ * Rule changes proposed in January 2025), not a current obligation. Such findings are still shown,
  * but they must not inflate a group's headline severity.
  */
 export function isProposedFinding(f: Finding): boolean {

@@ -71,7 +71,7 @@ export const PHI_RECORDS_WITHOUT_RETENTION: OperationalPattern = {
   id: 'RETENTION-001',
   name: 'PHI Records Created Without Retention Fields',
   description:
-    'PHI record creation (insert/create/save/upsert on patient/health/medical/clinical tables) without retention fields (expiresAt, ttl, retainUntil, retentionPeriod, deleteAfter). HIPAA requires minimum necessary retention periods.',
+    'PHI record creation (insert/create/save/upsert on patient/health/medical/clinical tables) without retention fields (expiresAt, ttl, retainUntil, retentionPeriod, deleteAfter). HIPAA does not say how long to keep patient records; state law usually does.',
   severity: 'medium',
   hipaaReference: '45 CFR §164.316(b)(2)(i) - Retention Period',
   patterns: [

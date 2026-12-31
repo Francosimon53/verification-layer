@@ -506,7 +506,7 @@ export function generateAuditorReport(
       ${proposedFindings.length > 0 ? `
         <h2>🕓 Upcoming Requirements <span class="upcoming-subtitle">(NPRM — proposed rule, not yet in effect)</span></h2>
         <p class="upcoming-note">
-          These reference the proposed 2026 HIPAA Security Rule (NPRM). They are
+          These reference the HIPAA Security Rule changes proposed in January 2025 (NPRM). They are
           <strong>not current obligations</strong> and are excluded from the severity counts above.
           They will apply if and when the rule is finalized — treat them as forward-looking guidance.
         </p>
