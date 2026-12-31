@@ -289,6 +289,8 @@ vlayer ai-scan ./src
 vlayer ai-scan ./src --budget 100
 ```
 
+**`scan`, `score`, `report`, `baseline` and `watch` use AI too if they find `ANTHROPIC_API_KEY` or `VLAYER_AI_KEY`.** They send the lines around each finding to Anthropic, to sort out false positives. Those lines can include passwords written in the code. To keep your code on your computer, put `"ai": { "enableTriage": false }` in `.vlayerrc.json`, or add `--no-ai` to `scan`.
+
 **AI Features:**
 - 6 rules that use a language model
 - Triage that marks likely false positives
