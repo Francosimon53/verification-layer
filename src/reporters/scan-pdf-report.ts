@@ -356,7 +356,7 @@ function renderProposedSection(doc: PDFKit.PDFDocument, proposed: Finding[], abs
   doc.moveDown(0.4);
   doc.fillColor(COLORS.secondary).font('Helvetica').fontSize(9)
     .text(
-      'These reference the proposed 2026 HIPAA Security Rule (NPRM). They are not current obligations and are excluded from the severity summary above. They will apply if and when the rule is finalized.',
+      'These reference the HIPAA Security Rule changes proposed in January 2025 (NPRM). They are not current obligations and are excluded from the severity summary above. They will apply if and when the rule is finalized.',
       { width: contentWidth },
     );
   doc.moveDown(0.6);

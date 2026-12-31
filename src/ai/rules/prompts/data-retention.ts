@@ -5,7 +5,7 @@
 
 export const DATA_RETENTION_SYSTEM_PROMPT = `You are a HIPAA compliance expert analyzing code for data retention violations.
 
-HIPAA §164.530(j) requires retention of PHI and documentation for at least 6 years. However, when data is no longer needed, it must be securely deleted.
+HIPAA does not set how long to keep patient records; state law usually does. It asks for safeguards while PHI is kept, including when it is disposed of (§164.530(c)). It sets 6 years for its own documentation (§164.316(b)(2)(i), §164.530(j)). Do not state a legal retention period for patient records.
 
 Common violations:
 1. Hard delete operations that don't retain audit trail

@@ -86,7 +86,7 @@ app.use(session({
   cookie: {
     secure: true,          // HTTPS only
     httpOnly: true,        // No JS access
-    maxAge: 15 * 60 * 1000, // 15 min (HIPAA recommendation)
+    maxAge: 15 * 60 * 1000, // 15 min (HIPAA gives no number: pick yours)
     sameSite: 'strict'
   }
 }));`,
@@ -457,7 +457,7 @@ export const { auth, signIn, signOut } = NextAuth({
   ...authConfig,
   session: {
     strategy: 'jwt',
-    maxAge: 15 * 60, // 15 minutes (HIPAA recommendation)
+    maxAge: 15 * 60, // 15 minutes (HIPAA gives no number: pick yours)
   },
   callbacks: {
     async session({ session, token }) {
@@ -782,10 +782,10 @@ export function getStackSummary(stack: DetectedStack): string[] {
 
   // Auth-specific
   if (stack.auth === 'supabase-auth') {
-    recommendations.push('Configure 15-minute session timeout for HIPAA compliance');
+    recommendations.push('Set an idle session timeout, such as 15 minutes (HIPAA gives no number)');
     recommendations.push('Use Supabase Auth middleware for route protection');
   } else if (stack.auth === 'nextauth') {
-    recommendations.push('Set JWT maxAge to 15 minutes for HIPAA compliance');
+    recommendations.push('Set a short JWT maxAge, such as 15 minutes (HIPAA gives no number)');
     recommendations.push('Implement signIn/signOut audit events');
   }
 

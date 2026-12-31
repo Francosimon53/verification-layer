@@ -86,20 +86,20 @@ export const questions: Question[] = [
     ],
     correctAnswer: 1,
     explanation:
-      'Addressable does NOT mean optional. You must either implement it OR document why it\'s not reasonable/appropriate and provide an equivalent alternative. The 2024 NPRM proposes eliminating this distinction.',
+      'Addressable does NOT mean optional. You must either implement it OR document why it\'s not reasonable/appropriate and provide an equivalent alternative. A rule proposed in January 2025 would remove this distinction. It is not final.',
   },
   {
     moduleId: 2,
-    question: 'What is the maximum annual penalty for a single type of HIPAA violation?',
+    question: 'About how much can HHS fine an organization in one year for repeating the same violation?',
     options: [
-      'A. $50,000',
-      'B. $250,000',
-      'C. $1.5 million',
-      'D. $10 million',
+      'A. Up to $50,000',
+      'B. Up to $250,000',
+      'C. Up to about $2.2 million',
+      'D. Up to $10 million',
     ],
     correctAnswer: 2,
     explanation:
-      'The annual maximum penalty is $1.5 million per violation type. Individual violations can be $100-$50,000 each depending on the tier.',
+      'The cap is $2,190,294 a year in 2026. HHS usually adjusts it for inflation, so check the current table (45 CFR 102.3).',
   },
   {
     moduleId: 2,
@@ -112,7 +112,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 2,
     explanation:
-      'Covered entities must notify affected individuals within 60 days of discovering a breach. Business associates must notify the covered entity within 24 hours.',
+      'Covered entities must notify affected individuals within 60 days of discovering a breach. Business associates have the same limit to notify the covered entity (45 CFR 164.410).',
   },
 
   // MODULE 3: Access Control in Code
@@ -131,16 +131,16 @@ export const questions: Question[] = [
   },
   {
     moduleId: 3,
-    question: 'What is the recommended maximum session timeout for systems with ePHI?',
+    question: 'How long can a session stay idle under HIPAA?',
     options: [
       'A. 5 minutes',
       'B. 15 minutes',
       'C. 30 minutes',
-      'D. 1 hour',
+      'D. HIPAA gives no number. You set one',
     ],
-    correctAnswer: 1,
+    correctAnswer: 3,
     explanation:
-      'The industry standard for ePHI systems is ≤15 minutes of inactivity. This is an addressable specification under §164.312(a)(2)(iii).',
+      'HIPAA asks for automatic logoff after a set time without activity (§164.312(a)(2)(iii), addressable) and leaves the number to you. vlayer warns above about 15 minutes.',
   },
   {
     moduleId: 3,
@@ -166,7 +166,7 @@ export const questions: Question[] = [
     ],
     correctAnswer: 2,
     explanation:
-      'Access to ePHI must be terminated immediately when an employee leaves or changes roles. This is a critical security control.',
+      'End it right away. HIPAA asks for a procedure to end access when someone leaves (§164.308(a)(3)(ii)(C)). It sets no deadline, but every hour of extra access is a risk.',
   },
 
   // MODULE 4: Encryption
@@ -213,14 +213,14 @@ export const questions: Question[] = [
     moduleId: 4,
     question: 'If ePHI is encrypted according to NIST standards, what happens in a breach?',
     options: [
-      'A. No notification is required at all',
-      'B. You still must report to OCR, but may not need to notify individuals (Safe Harbor)',
+      'A. The Breach Notification Rule does not apply, if the key is safe',
+      'B. You still have to report it to HHS',
       'C. The penalty is reduced by 50%',
-      'D. It is not considered a breach',
+      'D. You have 24 hours to notify patients',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation:
-      'Properly encrypted ePHI may qualify for Safe Harbor, meaning individual notification might not be required. However, you must still report the incident to OCR.',
+      'The Breach Notification Rule covers unsecured PHI. If the data was encrypted the way HHS describes and the key was not taken, it is not unsecured. Write down how you checked.',
   },
 
   // MODULE 5: Authentication & MFA
@@ -306,16 +306,16 @@ export const questions: Question[] = [
   },
   {
     moduleId: 6,
-    question: 'How long must audit logs be retained?',
+    question: 'How long does HIPAA say to keep audit logs?',
     options: [
       'A. 1 year',
       'B. 3 years',
-      'C. 6 years',
-      'D. 10 years',
+      'C. 10 years',
+      'D. It gives no number for audit logs',
     ],
-    correctAnswer: 2,
+    correctAnswer: 3,
     explanation:
-      'HIPAA requires audit logs to be retained for a minimum of 6 years. Some state laws may require longer retention.',
+      'HIPAA sets 6 years for the documentation the Security Rule asks for (§164.316(b)(2)(i)) and does not say whether audit logs count. Keeping them 6 years is the careful choice.',
   },
   {
     moduleId: 6,
@@ -526,12 +526,12 @@ export const questions: Question[] = [
     options: [
       'A. Immediately',
       'B. Within 24 hours',
-      'C. Within 60 days',
+      'C. Without unreasonable delay, and within 60 days',
       'D. Within 30 days',
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
     explanation:
-      'Business Associates must notify the Covered Entity within 24 hours of discovering a breach. The Covered Entity then has 60 days to notify individuals.',
+      'A Business Associate has up to 60 days after discovering the breach (45 CFR 164.410). The contract with the Covered Entity may ask for less, so check it.',
   },
   {
     moduleId: 10,

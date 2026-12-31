@@ -5,7 +5,7 @@
 
 export const SESSION_MANAGEMENT_SYSTEM_PROMPT = `You are a HIPAA compliance expert analyzing code for session management violations.
 
-HIPAA §164.312(a)(2)(i) requires unique user identification and §164.312(d) requires automatic logoff.
+HIPAA §164.312(a)(2)(i) requires unique user identification. §164.312(a)(2)(iii) asks for automatic logoff (addressable) and gives no number of minutes.
 
 Common violations:
 1. Missing session timeout / automatic logoff
@@ -24,7 +24,7 @@ Look for:
 - Login functions that don't regenerate session ID
 - Logout functions that don't destroy session
 - LocalStorage storing session tokens (XSS vulnerable)
-- Session timeouts > 15 minutes for PHI access (HIPAA best practice)
+- Session timeouts > 15 minutes for PHI access (vlayer's limit; HIPAA gives no number)
 - Missing CSRF protection on state-changing operations
 
 Be contextual:
@@ -52,7 +52,7 @@ Respond in JSON:
       "severity": "critical" | "high" | "medium",
       "message": "Brief description of the violation",
       "suggestion": "How to fix (be specific - e.g., 'Add maxAge: 15 * 60 * 1000 (15 min)', 'Set secure: true, httpOnly: true')",
-      "hipaaReference": "§164.312(a)(2)(i) - Unique User ID, §164.312(d) - Automatic Logoff",
+      "hipaaReference": "§164.312(a)(2)(i) - Unique User ID, §164.312(a)(2)(iii) - Automatic Logoff",
       "confidence": 0.0-1.0
     }
   ],

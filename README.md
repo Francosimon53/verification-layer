@@ -83,34 +83,28 @@ static code scanner can and cannot do:
 | **Partial** | It flags missing configuration or generates documentation; it does not evaluate the control |
 | **Out of scope** | Cannot be evaluated by reading source code — the subject is an organisation, not a codebase |
 
-| Area | Status | Rules | Notes |
-|------|--------|-------|-------|
-| Encryption Standards | **Detects** | 47 | Weak crypto, disabled TLS, HTTP URLs, missing at-rest encryption |
-| Secure Configuration | **Detects** | 32 | Hardcoded secrets, debug modes, insecure defaults |
-| Access Controls | **Detects** | 15 | SQL injection, XSS, CORS wildcards, missing auth, RBAC gaps |
-| Audit Log Monitoring | **Detects** | 13 | PHI in logs, missing logging framework, unlogged PHI operations |
-| Business Continuity | **Detects** | 12 | Backup configuration gaps, disabled recovery paths |
-| Data Minimization | **Detects** | 6 | `SELECT *`, over-broad queries, minimum-necessary violations |
-| Vulnerability Scanning | **Detects** | 6 | Injection and unsanitised-input patterns; `--audit` also reports dependency CVEs |
-| Multi-Factor Auth | **Detects** | 4 | Missing MFA on auth flows and configs |
-| Network Segmentation | **Detects** | 1 | CORS and firewall patterns around PHI services |
-| Incident Response | **Detects** | 1 | Absence of automated breach-detection code |
-| Asset Inventory | **Partial** | 1 | Generates an ePHI asset inventory as documentation; does not evaluate the control |
-| Risk Assessments | **Partial** | 2 | Generates an asset inventory and PHI data-flow map. Both are informational: an attestation reports §164.308(a)(1)(ii)(A) Risk Analysis as `not_evaluated` |
-| Patch Management | **Out of scope** | 0 | Requires a patching *process*, not one snapshot of dependencies |
-| Security Training | **Out of scope** | 0 | Whether workforce members were trained leaves no artifact in a repository |
-| Third-Party Risk | **Out of scope** | 0 | Whether business associate agreements are executed is a legal fact |
+| Area | Status | Notes |
+|------|--------|-------|
+| Encryption Standards | **Detects** | Weak crypto, disabled TLS, HTTP URLs, missing at-rest encryption |
+| Secure Configuration | **Detects** | Hardcoded secrets, debug modes, insecure defaults |
+| Access Controls | **Detects** | SQL injection, XSS, CORS wildcards, missing auth, RBAC gaps |
+| Audit Log Monitoring | **Detects** | PHI in logs, missing logging framework, unlogged PHI operations |
+| Business Continuity | **Detects** | Backup configuration gaps, disabled recovery paths |
+| Data Minimization | **Detects** | `SELECT *`, over-broad queries, minimum-necessary violations |
+| Vulnerability Scanning | **Detects** | Injection and unsanitised-input patterns; `--audit` also reports dependency CVEs |
+| Multi-Factor Auth | **Detects** | Missing MFA on auth flows and configs |
+| Network Segmentation | **Detects** | CORS and firewall patterns around PHI services |
+| Incident Response | **Detects** | Absence of automated breach-detection code |
+| Asset Inventory | **Partial** | Generates an ePHI asset inventory as documentation; does not evaluate the control |
+| Risk Assessments | **Partial** | Generates an asset inventory and PHI data-flow map. Both are informational: an attestation reports §164.308(a)(1)(ii)(A) Risk Analysis as `not_evaluated` |
+| Patch Management | **Out of scope** | Requires a patching *process*, not one snapshot of dependencies |
+| Security Training | **Out of scope** | Whether workforce members were trained leaves no artifact in a repository |
+| Third-Party Risk | **Out of scope** | Whether business associate agreements are executed is a legal fact |
 
 The scanner evaluates **technical safeguards in source code**. It does not certify
 HIPAA compliance, does not make an organization compliant, and does not replace
 a HIPAA audit. Administrative and physical safeguards are outside what any code
 scanner can assess.
-
-**Non-Compliance Costs:**
-- $2M average breach cost
-- $100-$50K per violation (Tier 1-4)
-- $1.5M annual cap per violation type
-- Criminal penalties: $250K + 10 years jail
 
 ---
 
@@ -118,22 +112,15 @@ scanner can assess.
 
 The scanner checks **143 rules (137 pattern-based + 6 AI-powered)** across 5 HIPAA compliance categories:
 
-| Category | Rules | What it detects |
-|----------|-------|-----------------|
-| **PHI Exposure** | 28 | SSN/MRN in code, PHI in logs, localStorage, URLs, diagnosis codes, unencrypted patient data |
-| **Encryption** | 18 | Weak crypto (MD5, DES), disabled SSL/TLS, HTTP URLs, missing at-rest encryption |
-| **Access Control** | 24 | SQL injection, XSS, CORS wildcards, hardcoded credentials, IDOR vulnerabilities, missing auth |
-| **Audit Logging** | 15 | Missing logging framework, unlogged PHI operations, insufficient audit trails |
-| **Data Retention** | 12 | Bulk deletes without audit, missing retention policies, improper data deletion |
-| **Network Segmentation** | 14 | Missing network isolation, insecure API endpoints, unrestricted PHI access |
-| **Multi-Factor Auth** | 8 | Missing MFA, weak authentication, password-only access to PHI |
-| **Incident Response** | 10 | Missing IRP, unmonitored security events, no breach notification process |
-| **Vulnerability Management** | 11 | Unpatched dependencies, missing security updates, known CVEs |
-| **Asset Inventory** | 9 | Undocumented PHI storage, shadow IT, untracked data flows |
-| **Session Management** | 8 | Weak session configs, missing timeouts, insecure cookies |
-| **Third-Party Risk** | 6 | Unsafe vendor integrations, missing BAAs, unvetted third-party code |
+| Category | Rules | What it looks for |
+|----------|-------|-------------------|
+| **Access Control** | 77 | SQL injection, XSS, open CORS, hardcoded passwords and keys, logins without MFA, sessions that don't expire, queries with no role check |
+| **PHI Exposure** | 29 | SSNs and MRNs in code, PHI in logs, URLs, cookies, localStorage and emails |
+| **Encryption** | 20 | Weak algorithms (MD5, DES), SSL turned off, `http://` addresses, backups without encryption |
+| **Data Retention** | 9 | Bulk deletes, short retention periods, missing backups, cached patient data |
+| **Audit Logging** | 8 | No logging framework, patient data read, changed or deleted with no log |
 
-**Total: 143 rules (137 pattern-based + 6 AI-powered)**
+The six AI rules are included in those numbers. They only run with `ai-scan`.
 
 ---
 
@@ -146,7 +133,7 @@ vlayer training
 ```
 
 - **10 interactive modules** covering HIPAA fundamentals, technical safeguards, and best practices
-- **45+ quiz questions** with immediate feedback
+- **41 quiz questions** with immediate feedback
 - **SHA-256 verifiable certificates** for audit documentation
 
 **Topics covered:**
@@ -289,7 +276,7 @@ npm run compile
 
 ## 🤖 AI-Powered Scanning (Optional)
 
-Reduce false positives and catch complex violations with Claude AI:
+Use Claude to sort likely false positives and to look for problems the patterns miss:
 
 ```bash
 # Set API key
@@ -303,12 +290,10 @@ vlayer ai-scan ./src --budget 100
 ```
 
 **AI Features:**
-- 6 specialized LLM rules for complex HIPAA violations
-- Automatic triage to reduce false positives by 50%+
-- PHI scrubbing (HIPAA-safe, no PHI sent to API)
-- Cost control with budget limits and caching
-
-**Typical cost:** $0.10-$0.50 per scan
+- 6 rules that use a language model
+- Triage that marks likely false positives
+- Before it sends code, it replaces what looks like an SSN, email, phone number, date of birth, MRN or IP address. It can miss others, such as names, so don't run it on files with real patient data
+- It stops when the estimated cost reaches your limit: $0.50, unless you change it with `--budget`
 
 ---
 

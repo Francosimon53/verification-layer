@@ -58,7 +58,7 @@ The scanner checks your code against 143 rules (137 pattern-based + 6 AI-powered
 | **Encryption** | Weak crypto (MD5, SHA1, DES, RC4), disabled SSL/TLS, unencrypted backups, HTTP endpoints |
 | **Access Control** | Missing authentication, CORS wildcards, hardcoded admin roles, session misconfiguration, auth bypass |
 | **Audit Logging** | Unlogged CRUD operations on PHI, missing auth event logging, no logging framework detected |
-| **Data Retention** | Retention periods under 6 years, bulk deletes without audit trail, disabled backups, PHI caching |
+| **Data Retention** | Records set to be deleted in under 6 years (our limit, not HIPAA's), bulk deletes without audit trail, disabled backups, PHI caching |
 
 ---
 

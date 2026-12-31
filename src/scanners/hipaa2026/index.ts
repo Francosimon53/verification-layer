@@ -1,7 +1,6 @@
 /**
- * HIPAA 2026 Security Rule Scanner
- * Implements detection for 15 technical requirements (all now "required")
- * Expected enforcement: May 2026
+ * Scanner for topics in the HIPAA Security Rule changes proposed in January 2025.
+ * The proposal is not final: see patterns.ts for what each rule can claim.
  */
 
 import * as fs from 'fs/promises';
@@ -283,7 +282,7 @@ function formatPHIFlowMap(flows: PHIFlowNode[]): string {
 }
 
 export const hipaa2026Scanner: Scanner = {
-  name: 'HIPAA 2026 Security Rule Scanner',
+  name: 'Proposed Security Rule Scanner',
   category: 'access-control',
 
   async scan(files: string[], options: ScanOptions): Promise<Finding[]> {
@@ -301,7 +300,7 @@ export const hipaa2026Scanner: Scanner = {
         const content = await fs.readFile(file, 'utf-8');
         const lines = content.split('\n');
 
-        // Scan each HIPAA 2026 pattern
+        // Scan each pattern
         for (const pattern of ALL_HIPAA_2026_PATTERNS) {
           // Special handling for asset inventory
           if (pattern.id === 'HIPAA-ASSET-001') {

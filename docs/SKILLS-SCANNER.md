@@ -2,17 +2,16 @@
 
 ## 🎯 Overview
 
-vlayer is the **first HIPAA-focused security scanner** for AI Agent Skills (SKILL.md files). It scans skills for Claude Code, OpenClaw/Clawdbot, Cursor, and Codex before installation to prevent security incidents in healthcare environments.
+vlayer has a **HIPAA-focused security scanner** for AI Agent Skills (SKILL.md files). It scans skills for Claude Code, OpenClaw/Clawdbot, Cursor, and Codex before installation to prevent security incidents in healthcare environments.
 
 ## 🚨 The Problem
 
-**February 2026 Security Crisis:**
-- 36.82% of 3,984 skills on ClawHub and skills.sh have security flaws (Snyk analysis)
+**What researchers found in February 2026:**
+- 36.82% of 3,984 skills on ClawHub and skills.sh have security flaws ([Snyk](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/))
 - 341 malicious skills distribute Atomic Stealer malware
 - 283 "functional" skills expose credentials in plaintext
-- **ZERO existing scanners have HIPAA-specific rules**
 
-vlayer fills this critical gap.
+vlayer adds rules for patient data.
 
 ## 🔍 What It Detects
 

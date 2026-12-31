@@ -6,8 +6,7 @@
     "**/*.test.ts",
     "**/*.spec.ts",
     "**/src/training/**",
-    "**/src/ai/rules/**",
-    "**/src/marketplace/registry.ts"
+    "**/src/ai/rules/**"
   ],
   "excludeReasons": [
     {
@@ -20,13 +19,6 @@
     {
       "pattern": "**/src/ai/rules/**",
       "reason": "LLM rule definitions and prompts embed example vulnerable code (DES, weak hashing, auth-bypass) so the model learns what to detect. Detection content, not runtime code.",
-      "addedBy": "Self-audit reconciliation (PR)",
-      "addedAt": "2026-06-19T00:00:00Z",
-      "reviewBy": "2026-12-19T00:00:00Z"
-    },
-    {
-      "pattern": "**/src/marketplace/registry.ts",
-      "reason": "Rule catalog metadata. The scanner matches its own rule titles/descriptions (e.g. 'Missing MFA for PHI Access'). Detection content, not runtime code.",
       "addedBy": "Self-audit reconciliation (PR)",
       "addedAt": "2026-06-19T00:00:00Z",
       "reviewBy": "2026-12-19T00:00:00Z"

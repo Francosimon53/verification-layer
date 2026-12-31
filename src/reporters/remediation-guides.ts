@@ -18,7 +18,7 @@ export const REMEDIATION_GUIDES: RemediationGuide[] = [
   {
     id: 'dob-exposure',
     matchPatterns: ['Date of birth exposure', 'dob-exposed'],
-    hipaaImpact: "Date of birth is one of the 18 HIPAA identifiers that makes health information \"Protected Health Information\" (PHI).\nExposing DOB in code, logs, or unencrypted storage violates the HIPAA Privacy Rule (§164.502) and Security Rule (§164.312).\nBreaches involving DOB can result in fines of $100-$50,000 per violation, with annual maximums of $1.5 million per violation category.",
+    hipaaImpact: "Date of birth is one of the 18 HIPAA identifiers that makes health information \"Protected Health Information\" (PHI).\nExposing DOB in code, logs, or unencrypted storage violates the HIPAA Privacy Rule (§164.502) and Security Rule (§164.312).",
     options: [
       {
         title: 'Option 1: Encrypt at Rest with AES-256',
@@ -218,7 +218,7 @@ app.get('/api/patient/:id', async (req, res) => {
   {
     id: 'no-audit-logging',
     matchPatterns: ['No audit logging framework detected', 'audit-framework-missing'],
-    hipaaImpact: "HIPAA requires covered entities to implement audit controls that record and examine activity in systems containing PHI (§164.312(b)).\nWithout audit logging, you cannot detect unauthorized access, investigate breaches, or demonstrate compliance during audits.\nMissing audit logs can result in automatic assumption of breach during investigations.",
+    hipaaImpact: "HIPAA requires covered entities to implement audit controls that record and examine activity in systems containing PHI (§164.312(b)).\nWithout audit logging, you cannot detect unauthorized access, investigate breaches, or demonstrate compliance during audits.",
     options: [
       {
         title: 'Option 1: Implement Winston with HIPAA-Compliant Configuration',
@@ -300,7 +300,7 @@ export function auditMiddleware(req: any, res: any, next: any) {
   {
     id: 'phi-read-no-audit',
     matchPatterns: ['PHI read operation may lack audit logging', 'phi-access-unlogged'],
-    hipaaImpact: "Every access to PHI must be logged per HIPAA's audit control requirements (§164.312(b)).\nWithout logging PHI access, you cannot detect unauthorized access, provide access reports to patients, or investigate breaches.",
+    hipaaImpact: "HIPAA asks for a way to record and examine activity in systems with electronic PHI (§164.312(b)).\nWithout logging PHI access, you cannot detect unauthorized access, provide access reports to patients, or investigate breaches.",
     options: [
       {
         title: 'Option 1: Create an Audited Repository Pattern',
@@ -366,7 +366,7 @@ prisma.$use(async (params, next) => {
   {
     id: 'data-deletion-no-audit',
     matchPatterns: ['Data deletion without apparent logging', 'unlogged-delete'],
-    hipaaImpact: "PHI deletion must be logged to comply with HIPAA audit requirements and to prove proper data retention/destruction.\nHIPAA requires maintaining records of PHI dispositions for 6 years.",
+    hipaaImpact: "HIPAA asks for a way to record and examine activity in systems with electronic PHI (§164.312(b)). Deleting a patient's data is activity.\nWithout a log, you cannot show who deleted a record, or when.",
     options: [
       {
         title: 'Option 1: Soft Delete with Audit Trail',
@@ -564,7 +564,7 @@ function RichText({ html }: { html: string }) {
   {
     id: 'http-not-https',
     matchPatterns: ['Unencrypted HTTP URL', 'http-url', 'HTTP endpoint'],
-    hipaaImpact: "HIPAA requires encryption of PHI in transit (§164.312(e)(1)).\nHTTP transmits data in plain text, allowing interception of PHI through network sniffing or man-in-the-middle attacks.",
+    hipaaImpact: "HIPAA asks you to protect PHI in transit (§164.312(e)(1)). Encryption is addressable: use it, or write down why not and what you do instead.\nHTTP transmits data in plain text, allowing interception of PHI through network sniffing or man-in-the-middle attacks.",
     options: [
       {
         title: 'Option 1: Convert to HTTPS',

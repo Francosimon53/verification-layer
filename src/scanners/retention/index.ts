@@ -10,15 +10,16 @@ export const RETENTION_ISSUES = [
     check: (match: RegExpMatchArray) => {
       const value = parseInt(match[1]);
       const unit = match[2].toLowerCase();
-      // HIPAA requires 6 years minimum for most records
+      // vlayer's own limit. HIPAA sets 6 years for its documentation, not for
+      // patient records: state law usually decides those (HHS FAQ 580).
       if (unit === 'day' && value < 2190) return true; // ~6 years in days
       if (unit === 'hour' || unit === 'minute') return true;
       return false;
     },
     severity: 'high' as const,
     title: 'PHI retention period may be too short',
-    description: 'Data deletion configured with period shorter than HIPAA requirements.',
-    recommendation: 'HIPAA requires PHI retention for 6 years from creation or last effective date.',
+    description: 'Data is set to be deleted in under 6 years. That is vlayer\'s limit, not a HIPAA limit for patient records.',
+    recommendation: 'Check how long your state asks you to keep patient records. HIPAA sets 6 years only for its own documentation, such as policies and procedures (45 CFR 164.316(b)(2)(i)).',
   },
   {
     regex: /\.delete\s*\(\s*\)(?!.*audit|.*log)/i,

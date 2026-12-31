@@ -29,7 +29,7 @@ export const AUTH_CONFIG_NO_MFA: MFAPattern = {
   description:
     'Auth provider configuration (NextAuth, Clerk, Auth0, Supabase) does not have MFA/2FA/TOTP enabled',
   severity: 'critical',
-  hipaaReference: 'NPRM §164.312(d) - Person or Entity Authentication',
+  hipaaReference: 'NPRM §164.312(f)(2)(ii) - Multi-factor Authentication (today §164.312(d))',
   patterns: [
     // NextAuth configuration
     /NextAuth\s*\(/i,
@@ -76,7 +76,7 @@ export const LOGIN_NO_SECOND_FACTOR: MFAPattern = {
   description:
     'Login/sign-in flow authenticates with only email and password without requiring second factor verification',
   severity: 'high',
-  hipaaReference: 'NPRM §164.312(d) - Person or Entity Authentication',
+  hipaaReference: 'NPRM §164.312(f)(2)(ii) - Multi-factor Authentication (today §164.312(d))',
   patterns: [
     // signIn with email+password
     /(?:signIn|login|authenticate)\s*\([^)]*(?:email|username)[^)]*password/i,
@@ -117,7 +117,7 @@ export const MFA_BYPASS: MFAPattern = {
   description:
     'Code explicitly bypasses, skips, or disables MFA requirements',
   severity: 'critical',
-  hipaaReference: 'NPRM §164.312(d) - Person or Entity Authentication',
+  hipaaReference: 'NPRM §164.312(f)(2)(ii) - Multi-factor Authentication (today §164.312(d))',
   patterns: [
     // Explicit bypass functions
     /skipMfa/i,
