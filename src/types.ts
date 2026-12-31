@@ -146,6 +146,8 @@ export interface ScanOptions {
   exclude?: string[];
   configFile?: string;
   config?: VlayerConfig;
+  /** Rules file given with `--rules`. It wins over the one in the configuration. */
+  rulesFile?: string;
   fix?: boolean;
   baselineFile?: string;
   minConfidence?: Confidence;

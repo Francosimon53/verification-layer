@@ -725,8 +725,8 @@ function renderVerificationPage(doc: PDFKit.PDFDocument, trail: AuditTrail) {
     .fontSize(11)
     .font('Helvetica')
     .text(
-      'This page provides cryptographic verification of the audit trail integrity. ' +
-      'The hash below can be used to verify that this report has not been tampered with.',
+      'This hash belongs to the evidence behind this report: the evidence list in audit-trail.json. ' +
+      'It shows whether that list changed later. It does not show whether this PDF did, or who made it.',
       50, y, { width: pageWidth }
     );
 
@@ -739,7 +739,7 @@ function renderVerificationPage(doc: PDFKit.PDFDocument, trail: AuditTrail) {
   doc.fillColor(COLORS.primary)
     .fontSize(12)
     .font('Helvetica-Bold')
-    .text('Report Verification Hash (SHA256)', 60, y + 15);
+    .text('Evidence Hash (SHA-256)', 60, y + 15);
 
   doc.fillColor('#000000')
     .fontSize(10)
@@ -766,7 +766,7 @@ function renderVerificationPage(doc: PDFKit.PDFDocument, trail: AuditTrail) {
     '1. Locate the audit-trail.json file in the .vlayer directory of the scanned project',
     '2. Compute the SHA256 hash of the evidence array using the same algorithm',
     '3. Compare the computed hash with the hash shown above',
-    '4. If hashes match, the audit trail has not been modified since generation',
+    '4. If they match, the evidence is the same as when this report was made',
   ];
 
   for (const step of steps) {

@@ -106,6 +106,7 @@ program
         categories,
         exclude: excludePatterns,
         configFile: options.config,
+        rulesFile: options.rules ? resolve(options.rules) : undefined,
         baselineFile: options.baseline,
         minConfidence: options.minConfidence as 'high' | 'medium' | 'low' | undefined,
         includeOwnArtifacts: options.includeOwnArtifacts,
@@ -828,7 +829,7 @@ program
 
 program
   .command('report')
-  .description('Generate auditor-ready compliance report with SHA256 hash')
+  .description('Generate an HTML or PDF report for an auditor')
   .argument('<path>', 'Path to the repository')
   .option('-o, --output <path>', 'Output file path (default: vlayer-audit-report.<html|pdf>)')
   .option('-f, --format <format>', 'Report format: html, pdf', 'html')
@@ -916,17 +917,17 @@ program
       if (branding?.name) {
         console.log(`${chalk.cyan('Prepared by:')} ${branding.name}`);
       }
-      console.log(`${chalk.cyan('SHA256 Hash:')} ${chalk.gray(hash)}`);
+      console.log(`${chalk.cyan('SHA-256 of the file:')} ${chalk.gray(hash)}`);
       console.log(`${chalk.cyan('Compliance Score:')} ${formatScore(result.complianceScore)}`);
       console.log(`${chalk.cyan('Total Findings:')} ${result.complianceScore.breakdown.total}`);
       console.log(`${chalk.cyan('Files Scanned:')} ${result.scannedFiles}`);
 
-      console.log(chalk.gray('\n💡 This report is ready for audit review and includes:'));
+      console.log(chalk.gray('\nKeep that SHA-256 somewhere else: it lets you check later that nobody changed the file.'));
+      console.log(chalk.gray('\n💡 This report includes:'));
       console.log(chalk.gray('   • Compliance score with visual gauge'));
       console.log(chalk.gray('   • Executive summary with key metrics'));
       console.log(chalk.gray('   • Detailed findings with HIPAA references'));
       console.log(chalk.gray('   • Suppression and acknowledgment audit trails'));
-      console.log(chalk.gray('   • SHA256 hash for document integrity verification'));
       if (format === 'html') {
         console.log(chalk.gray('   • Print-friendly CSS for PDF export\n'));
       } else {
@@ -1038,8 +1039,8 @@ program
             spinner.succeed('PDF audit report generated.');
 
             console.log(chalk.green(`\nAudit report saved to: ${pdfPath}`));
-            console.log(chalk.cyan(`Report verification hash: ${hash}`));
-            console.log(chalk.gray('\nThis hash can be used to verify the report integrity.'));
+            console.log(chalk.cyan(`SHA-256 of the file: ${hash}`));
+            console.log(chalk.gray('\nKeep it somewhere else: it lets you check later that nobody changed the file.'));
           } catch (err) {
             spinner.fail('Failed to generate PDF report');
             console.error(chalk.red(err instanceof Error ? err.message : 'Unknown error'));

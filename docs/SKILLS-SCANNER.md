@@ -8,8 +8,7 @@ vlayer has a **HIPAA-focused security scanner** for AI Agent Skills (SKILL.md fi
 
 **What researchers found in February 2026:**
 - 36.82% of 3,984 skills on ClawHub and skills.sh have security flaws ([Snyk](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/))
-- 341 malicious skills distribute Atomic Stealer malware
-- 283 "functional" skills expose credentials in plaintext
+- 13.4% (534 skills) have a critical one
 
 vlayer adds rules for patient data.
 
@@ -159,19 +158,6 @@ vlayer scan ./my-healthcare-app
 # - AI Agent Skills in .claw/, skills/, etc.
 # - Custom rules from vlayer-rules.yaml
 ```
-
-## 📈 Detection Stats
-
-Based on analysis of 3,984 skills:
-
-| Category | Prevalence | Example |
-|----------|------------|---------|
-| PHI Exposure | 12.3% | SSN: 123-45-6789 in examples |
-| Credential Leaks | 7.1% | API keys, passwords hardcoded |
-| Malicious Code | 8.6% | Atomic Stealer, reverse shells |
-| HIPAA Violations | 18.4% | HTTP, no logging, insecure storage |
-
-**Total at-risk skills: 36.82%** (1,466 of 3,984)
 
 ## 🎓 Educational Examples
 

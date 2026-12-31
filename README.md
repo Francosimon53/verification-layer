@@ -43,7 +43,7 @@ verification-layer is a CLI tool that scans your codebase for HIPAA compliance i
 **🎯 Key Features:**
 - **143 detection rules** (137 pattern-based + 6 AI-powered) across 5 HIPAA categories (PHI exposure, encryption, access control, audit logging, data retention)
 - **Aligned to the 2025 HIPAA Security Rule NPRM** - see the coverage table below for what is detected, what is only flagged, and what is out of scope
-- **10 training modules** with 45+ questions and SHA-256 verifiable certificates
+- **10 training modules** with 41 questions, and a certificate with your score
 - **5 HIPAA templates** - Incident response plan, annual verification letter for business associates, NPP, Security Officer designation, physical safeguards
 - **Compliance scoring (0-100)** - Track your HIPAA readiness over time
 - **CI/CD integration** - GitHub Actions and pre-commit hooks
@@ -134,7 +134,7 @@ vlayer training
 
 - **10 interactive modules** covering HIPAA fundamentals, technical safeguards, and best practices
 - **41 quiz questions** with immediate feedback
-- **SHA-256 verifiable certificates** for audit documentation
+- **A certificate with your score**, saved on your computer. It isn't signed, so it doesn't prove who took the training
 
 **Topics covered:**
 - HIPAA Privacy & Security Rules
@@ -191,7 +191,7 @@ vlayer watch <path>                     # Watch for changes
 vlayer watch <path> -c phi-exposure     # Watch specific categories
 
 # Audit Reports
-vlayer report <path>                    # Generate auditor-ready report (HTML)
+vlayer report <path>                    # Generate a report for an auditor (HTML)
 vlayer report <path> -f pdf             # Generate as PDF
 vlayer report <path> -o report.html     # Custom output path
 vlayer report <path> --org "Company"    # Set organization name
