@@ -54,7 +54,7 @@ const PAIRED = new RegExp(
 const NEXT_IN_LIST = new RegExp(`\\s{0,60},\\s{0,60}${QUOTED(1)}`, 'y');
 const COMPARED = new RegExp(`(?<!\\\\)${QUOTED(1)}(?=\\s{0,3}[!=]==?\\s{0,3}([\\w$.]{1,80}(?:\\[["'\`][\\w-]{1,80})?))`, 'g');
 
-/** dbPassword, API_KEY and smtp-pass are secrets. bypass, author and sortKey are not. */
+/** dbPassword, API_KEY and smtp-pass are secrets. compass, author and sortKey are not. */
 function isSecretName(name: string): boolean {
   if (/^(?:SECRET|PHI_[A-Z]+)_\d+$/.test(name)) return false; // what we put in their place
   const words = name
@@ -169,7 +169,7 @@ export function hideSecrets(code: string, filePath: string): { code: string; fou
 
   let text = code
     .replace(PRIVATE_KEY, (_, begin: string, body: string) => begin + placeholder() + '\n'.repeat(body.split('\n').length - 1))
-    // postgres://app:hunter2@db, https://a-long-token@host
+    // In an address: the password after the user, or a long token in its place
     .replace(/(:\/\/[^\s:/@'"`]{0,200}:)([^\s/'"`]{1,500})@/g, (_, before: string, value: string) => `${before}${isReference(value) ? value : placeholder()}@`)
     .replace(/(:\/\/)([^\s:/@'"`$[\]]{12,500})@/g, (_, before: string) => `${before}${placeholder()}@`)
     .replace(KNOWN, placeholder)
