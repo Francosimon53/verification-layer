@@ -128,8 +128,15 @@ export async function scan(options: ScanOptions): Promise<ScanResult> {
   // Load custom rules once before batch loop
   const { rules: customRules, errors: ruleErrors } = await loadCustomRules(
     options.path,
-    config.customRulesPath
+    options.rulesFile ?? config.customRulesPath
   );
+
+  // Whoever names a rules file counts on it: going on without it would look like a clean scan.
+  if (options.rulesFile && ruleErrors.length > 0) {
+    throw new Error(
+      ruleErrors.map(({ error, file, details }) => `${error} (${file})${details ? `: ${details}` : ''}`).join('\n')
+    );
+  }
 
   if (ruleErrors.length > 0) {
     for (const error of ruleErrors) {

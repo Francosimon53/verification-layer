@@ -113,11 +113,11 @@ ${Object.entries(certificate.moduleScores)
 ║${' '.repeat(70)}║
 ╠${border}╣
 ║${' '.repeat(70)}║
-║  Verification Hash:${' '.repeat(51)}║
+║${'  Fingerprint (SHA-256):'.padEnd(70)}║
 ║  ${certificate.hash.substring(0, 60)}${' '.repeat(8)}║
 ║  ${certificate.hash.substring(60)}${' '.repeat(70 - certificate.hash.substring(60).length - 2)}║
 ║${' '.repeat(70)}║
-║${'Verify at: https://github.com/Francosimon53/verification-layer'.padEnd(70)}║
+║${'  Not signed: it records a score, and it does not prove who took it.'.padEnd(70)}║
 ║${' '.repeat(70)}║
 ╚${border}╝
 `;

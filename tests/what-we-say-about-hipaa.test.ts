@@ -9,7 +9,7 @@ import { questions } from '../src/training/questions.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path: string) => readFileSync(join(root, path), 'utf-8');
 
-/** Everything a reader can see: the program's own text, its templates, the README and the docs. */
+/** Everything a reader can see: the program's own text, its templates and samples, the README and the docs. */
 function published(): string[] {
   const inside = (dir: string): string[] =>
     readdirSync(join(root, dir), { withFileTypes: true }).flatMap((entry) =>
@@ -19,6 +19,7 @@ function published(): string[] {
     'README.md',
     ...inside('docs').filter((file) => file.endsWith('.md')),
     ...inside('templates').filter((file) => file.endsWith('.md')),
+    ...inside('samples').filter((file) => file.endsWith('.html')),
     ...inside('src').filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts')),
   ];
 }
@@ -33,6 +34,8 @@ const NEVER_AGAIN: Array<[RegExp, string]> = [
   [/HIPAA 2026|(new|proposed) 2026 (HIPAA )?Security Rule|enforcement: May 2026/i, 'the change was proposed in January 2025 and is not final'],
   [/\$1\.5 ?(M|million)|\$100-\$50(K|,000)|\$2M average/i, 'those fines are out of date, or have no source'],
   [/zero existing scanners|first HIPAA-focused|no PHI sent to API/i, 'nobody can check that'],
+  [/digital signature|verifiable certificate|integrity of this document|auditor-ready|ready for audit/i, 'a file cannot prove on its own that nobody changed it'],
+  [/45\+ (quiz )?questions/i, 'the training has the questions it has'],
 ];
 
 describe('what we say about HIPAA', () => {
@@ -77,6 +80,14 @@ describe('the quiz', () => {
   it('gives a business associate 60 days to report a breach', () => {
     const q = questions.find((one) => one.question.includes('Business Associate have to notify'));
     expect(q?.options[q.correctAnswer]).toContain('60 days');
+  });
+});
+
+describe('the report', () => {
+  it('says how to check the file, and shows no hash that it computed itself', () => {
+    const report = read('src/reporters/auditor-report.ts');
+    expect(report).toContain('<code>shasum -a 256</code>');
+    expect(report).not.toContain('crypto.subtle');
   });
 });
 
