@@ -8,6 +8,7 @@ import { sanitizeCodeForLLM } from '../sanitizer.js';
 import { CostTracker } from '../cost-tracker.js';
 import { AICache } from '../cache.js';
 import { RateLimiter } from '../rate-limiter.js';
+import { readJson } from './read-json.js';
 import type { AIFinding, LLMRuleResponse } from './types.js';
 
 export interface LLMRule {
@@ -98,7 +99,7 @@ export class RuleRunner {
         throw new Error('Unexpected response type from Claude');
       }
 
-      const result: LLMRuleResponse = JSON.parse(content.text);
+      const result = readJson<LLMRuleResponse>(content.text);
 
       // Cache the result
       await this.cache.set(fileContent, rule.id, result);

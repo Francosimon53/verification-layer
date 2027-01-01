@@ -151,7 +151,10 @@ export interface ScanOptions {
   fix?: boolean;
   baselineFile?: string;
   minConfidence?: Confidence;
-  /** Enable AI-powered triage. The CLI --no-ai flag sets this false. Default: true. */
+  /**
+   * Ask the AI to look for false positives. It sends code to Anthropic, so the default is not
+   * to. The CLI flags --ai and --no-ai set it, and the project can too, in its `ai` config.
+   */
   enableAI?: boolean;
   /**
    * Scan vlayer's own generated output artifacts (reports, baseline, samples/).
@@ -290,10 +293,13 @@ export interface VlayerConfig {
   disableBuiltinRules?: string[];
   acknowledgedFindings?: AcknowledgedFinding[];
   ai?: {
+    /** true: use the AI without being asked each time. false: never, whatever the flags say. */
     enabled?: boolean;
+    /** The same, for the false positives of a normal scan only. */
     enableTriage?: boolean;
     enableLLMRules?: boolean;
     filterFalsePositives?: boolean;
+    /** The limit for `ai-scan`, in cents. The flag --budget wins. Default: 50. */
     budgetCents?: number;
   };
   /** White-label branding applied to HTML and PDF reports. */

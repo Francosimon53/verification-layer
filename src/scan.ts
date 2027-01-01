@@ -28,6 +28,7 @@ import { batchAnalyzeSemanticContext } from './semantic-analysis.js';
 import { calculateComplianceScore } from './compliance-score.js';
 import { triageExistingFindings } from './ai/scanner.js';
 import { isAIAvailable } from './ai/client.js';
+import { aiAnswer, NO_KEY, OFF_IN_PROJECT, tell } from './ai/consent.js';
 import { DEFAULT_VLAYER_OUTPUT_EXCLUDES } from './exclusions.js';
 import * as fs from 'fs/promises';
 
@@ -267,8 +268,11 @@ export async function scan(options: ScanOptions): Promise<ScanResult> {
     return finding;
   });
 
-  // Apply AI triage if enabled and available
-  if (options.enableAI !== false && config.ai?.enableTriage !== false && isAIAvailable()) {
+  // Apply AI triage only when someone asked for it: it sends code to Anthropic
+  const askedForAI = aiAnswer(options.enableAI, config.ai);
+  if (askedForAI === 'yes' && !isAIAvailable()) tell(NO_KEY);
+  if (askedForAI === 'no' && options.enableAI) tell(OFF_IN_PROJECT);
+  if (askedForAI === 'yes' && isAIAvailable()) {
     try {
       // Load file contents for triage (skip special/virtual files)
       const fileContents = new Map<string, string>();
@@ -286,10 +290,11 @@ export async function scan(options: ScanOptions): Promise<ScanResult> {
         }
       }
 
-      const triagedFindings = await triageExistingFindings(processedFindings, fileContents);
+      const leaveThemOut = config.ai?.filterFalsePositives !== false;
+      const triagedFindings = await triageExistingFindings(processedFindings, fileContents, options.path, leaveThemOut);
 
       // Filter out false positives (optional, based on config)
-      if (config.ai?.filterFalsePositives !== false) {
+      if (leaveThemOut) {
         processedFindings = triagedFindings.filter(
           f => f.aiClassification !== 'false_positive'
         );

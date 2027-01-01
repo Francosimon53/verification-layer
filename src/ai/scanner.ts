@@ -6,11 +6,12 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { isAIAvailable } from './client.js';
 import { AI_CONFIG } from './config.js';
+import { beforeSending, count, tell } from './consent.js';
 import { CostTracker } from './cost-tracker.js';
 import { AICache } from './cache.js';
 import { RateLimiter } from './rate-limiter.js';
 import { RuleRunner, AI_RULES } from './rules/index.js';
-import { triageFindings } from './rules/triage.js';
+import { FAILED, NO_FILE, OVER_THE_CAP, triageFindings } from './rules/triage.js';
 import type { AIFinding, TriagedFinding } from './rules/types.js';
 import type { Finding } from '../types.js';
 
@@ -63,8 +64,6 @@ export async function runAIScan(
     };
   }
 
-  console.log('🤖 Starting AI-powered HIPAA scan...');
-
   const costTracker = new CostTracker(budgetCents);
   const cache = new AICache();
   const rateLimiter = new RateLimiter();
@@ -75,7 +74,7 @@ export async function runAIScan(
 
   // Run LLM rules
   if (enableLLMRules) {
-    console.log(`📋 Running ${AI_RULES.length} LLM-powered rules...`);
+    tell(beforeSending(`up to ${count(targetFiles.length, 'file')} of code`));
 
     for (const filePath of targetFiles) {
       try {
@@ -124,7 +123,9 @@ export async function runAIScan(
  */
 export async function triageExistingFindings(
   findings: Finding[],
-  fileContents: Map<string, string>
+  fileContents: Map<string, string>,
+  root: string,
+  leaveThemOut: boolean
 ): Promise<TriagedFinding[]> {
   if (!isAIAvailable()) {
     console.warn('⚠️  AI triage disabled: API key not found');
@@ -137,12 +138,9 @@ export async function triageExistingFindings(
     }));
   }
 
-  console.log(`🔍 Triaging ${findings.length} findings...`);
-  const triaged = await triageFindings(findings, fileContents);
+  const triaged = await triageFindings(findings, fileContents, root);
 
-  const cappedCount = triaged.filter(
-    (f) => f.aiReasoning === 'Not AI-verified (triage cap reached) — regex-flagged only'
-  ).length;
+  const cappedCount = triaged.filter((f) => f.aiReasoning === OVER_THE_CAP).length;
   if (cappedCount > 0) {
     console.warn(
       `⚠️  Triage cap reached: ${cappedCount} of ${findings.length} findings were not ` +
@@ -150,12 +148,24 @@ export async function triageExistingFindings(
     );
   }
 
+  const failures = triaged.filter((f) => f.aiReasoning?.startsWith(FAILED));
+  if (failures.length > 0) {
+    tell(
+      `⚠️  The AI could not review ${count(failures.length, 'finding')}. They stay in the report. ` +
+      `The first error: ${failures[0].aiReasoning?.slice(FAILED.length)}`
+    );
+  }
+
+  const unsent = triaged.filter((f) => f.aiReasoning === NO_FILE).length;
+  if (failures.length + cappedCount + unsent === triaged.length) return triaged;
+
   const falsePositives = triaged.filter(
     (f) => f.aiClassification === 'false_positive'
   ).length;
 
-  console.log(
-    `✅ Triage complete: ${falsePositives} false positives filtered`
+  tell(
+    `✅ AI review done: ${count(falsePositives, 'likely false positive')}` +
+    `${falsePositives > 0 && leaveThemOut ? ', left out of the report' : ''}.`
   );
 
   return triaged;

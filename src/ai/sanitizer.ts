@@ -3,9 +3,13 @@
  * CRITICAL for HIPAA compliance of vlayer itself
  */
 
+import { hideSecrets } from './secrets.js';
+
 export interface SanitizationResult {
   sanitizedCode: string;
   phiFound: number;
+  /** Passwords and keys replaced. */
+  secretsFound: number;
   replacementMap: Map<string, string>;
   warnings: string[];
 }
@@ -24,7 +28,8 @@ const PHI_PATTERNS: PHIPattern[] = [
   },
   {
     name: 'Email',
-    regex: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g,
+    // It only starts where a word starts, or a long drawing would take it minutes.
+    regex: /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,255}\.[A-Za-z]{2,}\b/g,
     placeholder: (i) => `[PHI_EMAIL_${i}]`,
   },
   {
@@ -51,19 +56,20 @@ const PHI_PATTERNS: PHIPattern[] = [
 
 /**
  * Sanitizes code before sending to LLM API
- * Replaces PHI with safe placeholders
+ * Replaces passwords, keys and PHI with safe placeholders
  */
 export function sanitizeCodeForLLM(
   code: string,
   filePath: string
 ): SanitizationResult {
-  let sanitizedCode = code;
+  const secrets = hideSecrets(code, filePath);
+  let sanitizedCode = secrets.code;
   const replacementMap = new Map<string, string>();
   const warnings: string[] = [];
   let totalPhiFound = 0;
 
   for (const pattern of PHI_PATTERNS) {
-    const matches = code.match(pattern.regex);
+    const matches = sanitizedCode.match(pattern.regex);
     if (matches) {
       let patternIndex = 0;
       sanitizedCode = sanitizedCode.replace(pattern.regex, (match) => {
@@ -89,6 +95,7 @@ export function sanitizeCodeForLLM(
   return {
     sanitizedCode,
     phiFound: totalPhiFound,
+    secretsFound: secrets.found,
     replacementMap,
     warnings,
   };

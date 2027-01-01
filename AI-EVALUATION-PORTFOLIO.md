@@ -20,7 +20,7 @@ The AI scanning path includes:
 - Rate limiting for model calls
 - Caching infrastructure
 - Graceful degradation when an AI provider is unavailable
-- PHI-scrubbing safeguards before external model use
+- Nothing is sent to the model unless someone asks, and passwords, keys and PHI are replaced first
 
 ## Verification philosophy
 
