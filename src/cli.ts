@@ -15,7 +15,9 @@ import { RULE_CATALOG, getCategoryCounts } from './rules/catalog.js';
 import { formatScore, getScoreColor } from './compliance-score.js';
 import { generateAuditorReport } from './reporters/auditor-report.js';
 import { generateScanPdf } from './reporters/scan-pdf-report.js';
-import { loadConfig } from './config.js';
+import { isPathIgnored, loadConfig } from './config.js';
+import { isAIAvailable } from './ai/client.js';
+import { aiAnswer, OFF_IN_PROJECT } from './ai/consent.js';
 import { resolveBranding } from './reporters/branding.js';
 import { VERSION } from './version.js';
 import { writeFile } from 'fs/promises';
@@ -44,6 +46,10 @@ async function buildBranding(
   return branding;
 }
 
+/** For every command that scans. */
+const AI = ['--ai', 'Ask Claude to look for false positives. It sends code to Anthropic, with your own key'] as const;
+const NO_AI = ['--no-ai', 'Send nothing to the AI, even if .vlayerrc.json asks for it'] as const;
+
 const program = new Command();
 
 program
@@ -64,7 +70,8 @@ program
   .option('--baseline <path>', 'Path to baseline file for comparison')
   .option('--min-confidence <level>', 'Minimum confidence level (high, medium, low)', 'low')
   .option('--fix', 'Automatically fix detected issues where possible')
-  .option('--no-ai', 'Disable AI-powered triage and analysis')
+  .option(...AI)
+  .option(...NO_AI)
   .option('--audit', 'Run npm audit and include dependency vulnerabilities in report')
   .option('--verbose', 'Show all individual findings instead of grouped summary')
   .option('--brand-name <name>', 'White-label: name shown as report author (html/pdf reports)')
@@ -110,7 +117,7 @@ program
         baselineFile: options.baseline,
         minConfidence: options.minConfidence as 'high' | 'medium' | 'low' | undefined,
         includeOwnArtifacts: options.includeOwnArtifacts,
-        enableAI: options.ai !== false,
+        enableAI: options.ai,
       });
 
       spinner.succeed(`Scan complete. Found ${result.groupedFindings.length} unique issues (${result.rawFindingsCount} total occurrences).`);
@@ -254,6 +261,10 @@ program
         }
       }
 
+      if (isAIAvailable() && aiAnswer(options.ai, (await loadConfig(absolutePath, options.config)).ai) === 'nobody asked') {
+        console.log(chalk.gray('\n  Nothing was sent to an AI. To ask Claude to look for false positives, add --ai.'));
+      }
+
       // Exit with error code if new critical issues found (only if not fixing)
       const criticalCount = result.groupedFindings.filter(g => g.severity === 'critical').length;
       if (criticalCount > 0 && !options.fix) {
@@ -273,7 +284,7 @@ program
   .option('-e, --exclude <patterns>', 'Glob patterns to exclude (comma-separated)')
   .option('-o, --output <path>', 'Output file path for the report')
   .option('-f, --format <format>', 'Report format: json, html, markdown', 'json')
-  .option('--budget <cents>', 'AI budget in cents (default: 50)', '50')
+  .option('--budget <cents>', 'AI budget in cents (default: 50)')
   .option('--rules-only', 'Run LLM rules only (skip triage)')
   .action(async (path: string, options) => {
     const spinner = ora('Running AI-powered scan...').start();
@@ -281,7 +292,21 @@ program
 
     try {
       const { runAIScan } = await import('./ai/scanner.js');
-      const { isAIAvailable } = await import('./ai/client.js');
+      const config = await loadConfig(absolutePath);
+
+      if (config.ai?.enabled === false) {
+        spinner.fail(OFF_IN_PROJECT);
+        process.exit(1);
+        return;
+      }
+
+      // Without a limit it can read, it would have none.
+      const budgetCents = options.budget === undefined ? config.ai?.budgetCents : Number(options.budget);
+      if (budgetCents !== undefined && !(budgetCents > 0)) {
+        spinner.fail('The AI budget needs a number of cents, such as --budget 50.');
+        process.exit(1);
+        return;
+      }
 
       if (!isAIAvailable()) {
         spinner.fail('AI scanning requires an API key');
@@ -317,13 +342,13 @@ program
       const files = await glob('**/*', {
         cwd: absolutePath,
         nodir: true,
-        ignore: [...defaultExclude, ...(excludePatterns || [])],
+        ignore: [...defaultExclude, ...(excludePatterns || []), ...(config.exclude ?? [])],
         absolute: false,
       });
 
       // Filter to source code files only
       const sourceFiles = files.filter(f =>
-        /\.(js|jsx|ts|tsx|py|java|rb|php|go|rs|cs|swift|kt)$/.test(f)
+        /\.(js|jsx|ts|tsx|py|java|rb|php|go|rs|cs|swift|kt)$/.test(f) && !isPathIgnored(resolve(absolutePath, f), config)
       );
 
       if (sourceFiles.length === 0) {
@@ -334,7 +359,7 @@ program
       const result = await runAIScan(absolutePath, {
         enableLLMRules: true,
         enableTriage: !options.rulesOnly,
-        budgetCents: parseInt(options.budget),
+        budgetCents,
         targetFiles: sourceFiles.slice(0, 20), // Limit to 20 files for cost control
       });
 
@@ -508,6 +533,8 @@ program
   .option('-c, --categories <categories...>', 'Compliance categories to check')
   .option('-e, --exclude <patterns>', 'Glob patterns to exclude')
   .option('--config <path>', 'Path to configuration file')
+  .option(...AI)
+  .option(...NO_AI)
   .action(async (path: string, options) => {
     const spinner = ora('Generating baseline...').start();
 
@@ -539,6 +566,7 @@ program
         categories,
         exclude: excludePatterns,
         configFile: options.config,
+        enableAI: options.ai,
       });
 
       const { saveBaseline } = await import('./baseline.js');
@@ -563,6 +591,8 @@ program
   .option('-e, --exclude <patterns>', 'Glob patterns to exclude (comma-separated)')
   .option('--config <path>', 'Path to configuration file')
   .option('--min-confidence <level>', 'Minimum confidence level (low, medium, high)', 'low')
+  .option(...AI)
+  .option(...NO_AI)
   .action(async (path: string, options) => {
     const { watch: watchScan } = await import('chokidar');
     const absolutePath = resolve(path);
@@ -610,6 +640,7 @@ program
           exclude: excludePatterns,
           configFile: options.config,
           minConfidence: options.minConfidence as any,
+          enableAI: options.ai,
         });
 
         // Filter active findings (not baseline, not suppressed, not acknowledged)
@@ -740,6 +771,8 @@ program
   .option('--config <path>', 'Path to configuration file')
   .option('--baseline <path>', 'Path to baseline file')
   .option('-f, --format <format>', 'Output format: text, json', 'text')
+  .option(...AI)
+  .option(...NO_AI)
   .action(async (path: string, options) => {
     const spinner = ora('Calculating compliance score...').start();
 
@@ -766,6 +799,7 @@ program
         exclude: excludePatterns,
         configFile: options.config,
         baselineFile: options.baseline,
+        enableAI: options.ai,
       });
 
       spinner.stop();
@@ -844,6 +878,8 @@ program
   .option('--brand-name <name>', 'White-label: name shown as report author')
   .option('--brand-logo <path>', 'White-label: logo image (png/jpg/svg) for cover and header')
   .option('--include-own-artifacts', "Also scan vlayer's own outputs (reports, baseline, samples/) — excluded by default")
+  .option(...AI)
+  .option(...NO_AI)
   .action(async (path: string, options) => {
     const format = (options.format || 'html').toLowerCase();
     if (format !== 'html' && format !== 'pdf') {
@@ -876,6 +912,7 @@ program
         configFile: options.config,
         baselineFile: options.baseline,
         includeOwnArtifacts: options.includeOwnArtifacts,
+        enableAI: options.ai,
       });
 
       if (!result.complianceScore) {

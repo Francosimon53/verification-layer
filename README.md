@@ -274,28 +274,33 @@ npm run compile
 
 ---
 
-## 🤖 AI-Powered Scanning (Optional)
+## 🤖 AI Review (Optional)
 
-Use Claude to sort likely false positives and to look for problems the patterns miss:
+**The AI is off until you ask for it.** Unless you do, your code stays on your computer, even if you have an Anthropic key set.
 
 ```bash
-# Set API key
+# It uses your own key
 export ANTHROPIC_API_KEY="sk-ant-..."
 
-# Run AI-powered scan
+# Ask Claude to look for false positives. Works with scan, score, report, baseline and watch
+vlayer scan ./src --ai
+
+# Ask Claude to look for problems the patterns miss
 vlayer ai-scan ./src
 
-# Adjust budget
+# Change its spending limit, in cents
 vlayer ai-scan ./src --budget 100
 ```
 
-**`scan`, `score`, `report`, `baseline` and `watch` use AI too if they find `ANTHROPIC_API_KEY` or `VLAYER_AI_KEY`.** They send the lines around each finding to Anthropic, to sort out false positives. Those lines can include passwords written in the code. To keep your code on your computer, put `"ai": { "enableTriage": false }` in `.vlayerrc.json`, or add `--no-ai` to `scan`.
+**What it sends to Anthropic:**
+- `--ai` sends each finding with the 20 lines around it, for up to 50 findings. `ai-scan` sends whole files, up to 20
+- It tells you before it sends anything
+- It first replaces what looks like a password, a key, an SSN, email, phone number, date of birth, MRN or IP address. It can miss some, and it doesn't look for names, so don't use it on files with real patient data
+- `ai-scan` stops when the estimated cost reaches your limit: $0.50, unless you change it
 
-**AI Features:**
-- 6 rules that use a language model
-- Triage that marks likely false positives
-- Before it sends code, it replaces what looks like an SSN, email, phone number, date of birth, MRN or IP address. It can miss others, such as names, so don't run it on files with real patient data
-- It stops when the estimated cost reaches your limit: $0.50, unless you change it with `--budget`
+What Claude calls a false positive leaves the report, and it can be wrong. To keep those too, put `"ai": { "filterFalsePositives": false }` in `.vlayerrc.json`.
+
+To use the AI in every scan of a project, put `"enabled": true` there. To make sure it's never used, put `false`: it wins over `--ai`. To skip it once, add `--no-ai`.
 
 ---
 
@@ -310,12 +315,6 @@ Create `.vlayerrc.json` in your project root:
   "safeHttpDomains": ["my-internal-cdn.com"],
   "contextLines": 3,
   "categories": ["phi-exposure", "encryption", "access-control"],
-  "minConfidence": "medium",
-  "ai": {
-    "enabled": true,
-    "enableTriage": true,
-    "budgetCents": 50
-  },
   "branding": {
     "name": "Acme Health Devs",
     "logo": "./assets/logo.png"
